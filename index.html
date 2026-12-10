@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HKDSE 英文科試卷智能數據庫</title>
-    <!-- 引入 Tailwind CSS 提供現代美觀排版 -->
+    <title>Ho Yu College English Papers Database</title>
+    <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 FontAwesome 提供精美圖標 -->
+    <!-- 引入 FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
-        body {
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background-color: #f8fafc;
-        }
+        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
+        .dark ::-webkit-scrollbar-track { background: #1e293b; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
@@ -25,7 +27,7 @@
         .animate-shake { animation: shake 0.5s ease-in-out; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
 
     <!-- 🔑 密碼鎖屏頁面 -->
     <div id="lock-screen" class="fixed inset-0 bg-[#0f172a] z-50 flex flex-col justify-center items-center px-4">
@@ -33,7 +35,7 @@
             <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl shadow-lg shadow-blue-500/30">
                 <i class="fa-solid fa-lock"></i>
             </div>
-            <h1 class="text-white text-2xl font-bold mb-2">英文科試卷智能數據庫</h1>
+            <h1 class="text-white text-2xl font-bold mb-2">Ho Yu College English Papers Database</h1>
             <p class="text-slate-400 text-sm mb-6">請輸入存取密碼以解鎖系統</p>
             <div class="space-y-4">
                 <input type="password" id="password-input" placeholder="請輸入 4 位數密碼" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-center text-lg tracking-widest focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all">
@@ -48,34 +50,44 @@
     <!-- 🌐 主系統介面 -->
     <div id="main-system" class="hidden flex-grow flex flex-col opacity-0 transition-opacity duration-500">
         
-        <!-- 頂部導航欄 -->
-        <header class="bg-[#0f172a] text-white shadow-md">
-            <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <!-- ⚡ 頂部導航欄 (Sticky 凍結) -->
+        <header class="bg-[#0f172a] text-white shadow-md sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
                 <div class="flex items-center gap-3">
                     <span class="p-2 bg-blue-600 rounded-lg text-white"><i class="fa-solid fa-graduation-cap text-lg"></i></span>
                     <div>
-                        <h1 class="font-bold text-lg tracking-wide">HKDSE English Exam Database</h1>
-                        <p class="text-xs text-slate-400">智能課程及試卷主題數據庫</p>
+                        <!-- ⚡ 站名大一統更名 -->
+                        <h1 class="font-bold text-lg tracking-wide">Ho Yu College English Papers Database</h1>
+                        <p class="text-xs text-slate-400">試卷主題數據庫與防撞系統 v1.1</p>
                     </div>
                 </div>
-                <!-- ⚡ 3 Tab 切換按鈕 -->
-                <div class="flex bg-slate-800 p-1 rounded-xl overflow-x-auto">
-                    <button id="tab-dashboard-btn" onclick="switchTab('dashboard')" class="px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white transition-all whitespace-nowrap">
-                        <i class="fa-solid fa-database mr-1.5"></i> 資料庫 (Tab 1)
-                    </button>
-                    <button id="tab-ingest-btn" onclick="switchTab('ingest')" class="px-4 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-all whitespace-nowrap">
-                        <i class="fa-solid fa-pen-to-square mr-1.5"></i> 手動錄入 (Tab 2)
-                    </button>
-                    <button id="tab-report-btn" onclick="switchTab('report')" class="px-4 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-all whitespace-nowrap">
-                        <i class="fa-solid fa-chart-pie mr-1.5"></i> 完整度報告 (Tab 3)
+                
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex bg-slate-800 p-1 rounded-xl">
+                        <button id="tab-dashboard-btn" onclick="switchTab('dashboard')" class="px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white transition-all whitespace-nowrap">
+                            <i class="fa-solid fa-database mr-1.5"></i> 資料庫 (Tab 1)
+                        </button>
+                        <button id="tab-ingest-btn" onclick="switchTab('ingest')" class="px-4 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-all whitespace-nowrap">
+                            <i class="fa-solid fa-pen-to-square mr-1.5"></i> 手動錄入 (Tab 2)
+                        </button>
+                        <button id="tab-report-btn" onclick="switchTab('report')" class="px-4 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-all whitespace-nowrap">
+                            <i class="fa-solid fa-chart-pie mr-1.5"></i> 完整度報告 (Tab 3)
+                        </button>
+                    </div>
+
+                    <button onclick="toggleDarkMode()" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl transition-all active:scale-95 flex items-center justify-center shadow-md border border-slate-700" title="切換深淺色模式">
+                        <i id="theme-toggle-icon" class="fa-solid fa-moon text-lg"></i>
                     </button>
                 </div>
             </div>
         </header>
 
+        <div id="demo-banner" class="bg-amber-50 border-b border-amber-200 py-2 px-4 text-center text-xs text-amber-800 flex justify-center items-center gap-2 dark:bg-amber-950/40 dark:border-amber-900 dark:text-amber-300">
+            <span>💡 <strong>目前處於預覽 Demo 模式。</strong> 填寫 GAS Web App URL 即可啟用讀寫。</span>
+        </div>
+
         <!-- 🎛️ Tab 1: 試卷資料庫 (Dashboard) -->
         <main id="tab-dashboard" class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
-            <!-- 🚨 出卷防撞設定區 -->
             <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-md border border-slate-800 space-y-4">
                 <div class="flex items-center gap-2 text-amber-400">
                     <i class="fa-solid fa-triangle-exclamation"></i>
@@ -83,7 +95,7 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-end">
                     <div>
-                        <label class="block text-[10px] font-semibold text-slate-400 mb-1.5">1. 出卷學年 * <span class="text-slate-500">(可修改)</span></label>
+                        <label class="block text-[10px] font-semibold text-slate-400 mb-1.5">1. 出卷學年 *</label>
                         <input type="text" id="setting-exam-year" oninput="filterData()" placeholder="20XX-20XX" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500 font-semibold tracking-wider">
                     </div>
                     <div>
@@ -105,80 +117,78 @@
             </div>
 
             <!-- 搜尋與篩選區域 -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row gap-4">
-                <div class="relative flex-grow">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="search-input" oninput="filterData()" placeholder="輸入關鍵字或文體進行搜尋... (例如: Fast Food, Technology, Report)" class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all text-sm">
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col md:flex-row gap-4 justify-between items-center">
+                <div class="w-full flex flex-col md:flex-row gap-4">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="search-input" oninput="filterData()" placeholder="輸入關鍵字搜尋... (例如: Fast Food, Technology)" class="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400">
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <select id="filter-year" onchange="filterData()" class="px-3 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-600 dark:text-slate-300 focus:outline-none focus:border-blue-500"><option value="">所有歷史年份</option></select>
+                        <select id="filter-grade" onchange="filterData()" class="px-3 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-600 dark:text-slate-300 focus:outline-none focus:border-blue-500">
+                            <option value="">所有年級</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option><option value="S4">S4</option><option value="S5">S5</option><option value="S6">S6</option>
+                        </select>
+                        <select id="filter-exam-type" onchange="filterData()" class="px-3 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-600 dark:text-slate-300 focus:outline-none focus:border-blue-500">
+                            <option value="">所有考試</option><option value="Term 1 UT">Term 1 UT</option><option value="Term 1 Exam">Term 1 Exam</option><option value="Term 2 UT">Term 2 UT</option><option value="Term 2 Exam">Term 2 Exam</option><option value="Mock Exam">Mock Exam</option>
+                        </select>
+                        <select id="filter-paper" onchange="filterData()" class="px-3 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-600 dark:text-slate-300 focus:outline-none focus:border-blue-500">
+                            <option value="">所有分卷</option><option value="Paper 1">Paper 1</option><option value="Paper 2">Paper 2</option><option value="Paper 3">Paper 3</option><option value="Paper 4">Paper 4</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                    <select id="filter-year" onchange="filterData()" class="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 focus:outline-none focus:border-blue-500">
-                        <option value="">所有歷史年份</option>
-                    </select>
-                    <select id="filter-grade" onchange="filterData()" class="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 focus:outline-none focus:border-blue-500">
-                        <option value="">所有年級</option>
-                        <option value="S1">S1 (中一)</option>
-                        <option value="S2">S2 (中二)</option>
-                        <option value="S3">S3 (中三)</option>
-                        <option value="S4">S4 (中四)</option>
-                        <option value="S5">S5 (中五)</option>
-                        <option value="S6">S6 (中六)</option>
-                    </select>
-                    <select id="filter-exam-type" onchange="filterData()" class="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 focus:outline-none focus:border-blue-500">
-                        <option value="">所有考試類型</option>
-                        <option value="Term 1 UT">Term 1 UT</option>
-                        <option value="Term 1 Exam">Term 1 Exam</option>
-                        <option value="Term 2 UT">Term 2 UT</option>
-                        <option value="Term 2 Exam">Term 2 Exam</option>
-                        <option value="Mock Exam">Mock Exam</option>
-                    </select>
-                    <select id="filter-paper" onchange="filterData()" class="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 focus:outline-none focus:border-blue-500">
-                        <option value="">所有分卷</option>
-                        <option value="Paper 1">Paper 1 (Reading)</option>
-                        <option value="Paper 2">Paper 2 (Writing)</option>
-                        <option value="Paper 3">Paper 3 (Listening)</option>
-                        <option value="Paper 4">Paper 4 (Speaking)</option>
-                    </select>
-                </div>
+                
+                <!-- ⚡ V1.1 新增：匯出 CSV 按鈕 -->
+                <button onclick="exportToCSV()" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm font-bold shadow-md transition-all whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-file-csv text-emerald-400"></i> 匯出 CSV
+                </button>
             </div>
 
+            <!-- 卡片網格 -->
             <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             
-            <div id="pagination-controls" class="flex justify-between items-center bg-white p-4 rounded-2xl border border-slate-100 shadow-sm mt-6">
-                <button id="prev-page-btn" onclick="changePage(-1)" class="px-4 py-2 bg-slate-50 border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-600 text-xs font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+            <!-- 分頁 -->
+            <div id="pagination-controls" class="flex justify-between items-center bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm mt-6">
+                <button id="prev-page-btn" onclick="changePage(-1)" class="px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-blue-600 text-xs font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left mr-1"></i> 上一頁
                 </button>
-                <span id="page-info" class="text-xs text-slate-500 font-medium">第 1 / 1 頁 (共 0 筆)</span>
-                <button id="next-page-btn" onclick="changePage(1)" class="px-4 py-2 bg-slate-50 border border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-600 text-xs font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                <span id="page-info" class="text-xs text-slate-500 dark:text-slate-400 font-medium">第 1 / 1 頁 (共 0 筆)</span>
+                <button id="next-page-btn" onclick="changePage(1)" class="px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-blue-600 text-xs font-semibold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                     下一頁 <i class="fa-solid fa-chevron-right ml-1"></i>
                 </button>
             </div>
 
             <div id="no-results" class="hidden text-center py-12">
                 <i class="fa-solid fa-face-frown text-slate-300 text-5xl mb-3"></i>
-                <p class="text-slate-500">找不到符合條件的試卷資料</p>
+                <p class="text-slate-500 dark:text-slate-400 mt-3">找不到符合條件的試卷資料</p>
             </div>
         </main>
 
-        <!-- 📥 Tab 2: 試卷手動錄入站 (Manual Ingest Station) -->
+        <!-- 📥 Tab 2: 試卷手動錄入站 / 編輯站 -->
         <main id="tab-ingest" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-8">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-                <div class="bg-emerald-50 border-b border-emerald-100 p-6 flex items-center gap-3">
-                    <span class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center"><i class="fa-solid fa-pen-to-square text-lg"></i></span>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden relative">
+                
+                <!-- ⚡ 編輯模式下的取消按鈕 -->
+                <button id="btn-cancel-edit" onclick="cancelEditMode()" class="hidden absolute top-5 right-6 px-4 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i> 取消編輯
+                </button>
+
+                <div class="bg-emerald-50 dark:bg-emerald-950/20 border-b border-emerald-100 dark:border-emerald-900/50 p-6 flex items-center gap-3">
+                    <span id="ingest-icon-box" class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center transition-colors"><i id="ingest-icon" class="fa-solid fa-pen-to-square text-lg"></i></span>
                     <div>
-                        <h2 class="font-bold text-slate-800 text-lg">試卷手動錄入站 (Manual Data Entry)</h2>
-                        <p class="text-xs text-slate-500">系統已開放手動任意年份輸入，並配有當前學年自動預設推算。</p>
+                        <h2 id="ingest-title" class="font-bold text-slate-800 dark:text-slate-200 text-lg">試卷手動錄入站 (New Entry)</h2>
+                        <p id="ingest-subtitle" class="text-xs text-slate-500 dark:text-slate-400">請填寫下方分部卡片，系統會自動在背後為您做標籤標準化與去重。</p>
                     </div>
                 </div>
 
                 <div class="p-6 space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 pb-6 border-b border-slate-100">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-2">試卷學年 *</label>
-                            <input type="text" id="ingest-year" placeholder="20XX-20XX" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-sm font-semibold tracking-wider">
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">試卷學年 *</label>
+                            <input type="text" id="ingest-year" placeholder="20XX-20XX" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500 text-sm font-semibold tracking-wider text-slate-800 dark:text-slate-100">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-2">年級 *</label>
-                            <select id="ingest-grade" onchange="onIngestGradeChange()" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-sm font-medium">
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">年級 *</label>
+                            <select id="ingest-grade" onchange="onIngestGradeChange()" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500 text-sm font-medium text-slate-800 dark:text-slate-100">
                                 <option value="S4">S4 (中四)</option>
                                 <option value="S5">S5 (中五)</option>
                                 <option value="S6">S6 (中六)</option>
@@ -188,100 +198,98 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-2">考試/統測類型 *</label>
-                            <select id="ingest-exam-type" onchange="onIngestExamTypeChange()" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-sm font-medium">
-                                <!-- 動態載入 -->
-                            </select>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">考試類型 *</label>
+                            <select id="ingest-exam-type" onchange="onIngestExamTypeChange()" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500 text-sm font-medium text-slate-800 dark:text-slate-100"></select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-2">分卷 *</label>
-                            <select id="ingest-paper" onchange="onIngestPaperChange()" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-sm font-medium">
-                                <!-- 動態載入 -->
-                            </select>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">分卷 *</label>
+                            <select id="ingest-paper" onchange="onIngestPaperChange()" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500 text-sm font-medium text-slate-800 dark:text-slate-100"></select>
                         </div>
                     </div>
 
                     <div id="global-meta-section" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 transition-all">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">主要大主題 (Main Theme) *</label>
-                            <input type="text" id="manual-main-theme" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 text-sm">
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">主要大主題 *</label>
+                            <input type="text" id="manual-main-theme" class="w-full px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">全域文體 (Overall Text Types)</label>
-                            <input type="text" id="manual-text-types" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 text-sm">
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">全域文體</label>
+                            <input type="text" id="manual-text-types" class="w-full px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-sm">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">全域內容標籤 (Overall Tags) *</label>
-                            <input type="text" id="manual-approved-tags" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 text-sm">
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">全域內容標籤 *</label>
+                            <input type="text" id="manual-approved-tags" class="w-full px-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-sm">
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-slate-200 pb-3">
+                    <div class="bg-slate-50 dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-slate-200 dark:border-slate-700 pb-3">
                             <div>
-                                <h3 class="font-bold text-slate-700 text-sm">分部 / 題目詳細內容 (Passages / Tasks Details)</h3>
-                                <p class="text-[10px] text-slate-500 mt-0.5">系統已為您生成預設格式。您可以自由修改、增加或刪除。</p>
+                                <h3 class="font-bold text-slate-700 dark:text-slate-200 text-sm">分部詳細內容</h3>
                             </div>
-                            <button onclick="addPassageCard()" class="px-4 py-2 bg-white border border-blue-200 text-blue-600 hover:bg-blue-50 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+                            <button onclick="addPassageCard()" class="px-4 py-2 bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
                                 <i class="fa-solid fa-plus"></i> 新增一個分部
                             </button>
                         </div>
-                        
-                        <div id="manual-passages-container" class="space-y-4">
-                            <!-- JS 動態渲染輸入框 -->
-                        </div>
+                        <div id="manual-passages-container" class="space-y-4"></div>
                     </div>
 
-                    <button onclick="triggerAdminPasswordVerify()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl transition-all shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2">
+                    <!-- ⚡ 提交通用按鈕 (新增/修改 共用) -->
+                    <button id="btn-submit-ingest" onclick="prepareAdminAction('save')" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-floppy-disk text-lg"></i> 確認資料無誤，寫入數據庫！
                     </button>
                 </div>
             </div>
         </main>
 
-        <!-- 📊 Tab 3: 完整度報告 (Completeness Report) -->
+        <!-- 📊 Tab 3: 完整度報告 -->
         <main id="tab-report" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
-            <div class="bg-white border border-slate-200 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl shadow-sm">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl shadow-sm">
                 <div class="flex items-center gap-3">
-                    <span class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl shadow-inner"><i class="fa-solid fa-chart-pie"></i></span>
+                    <span class="w-12 h-12 bg-purple-100 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center text-xl shadow-inner"><i class="fa-solid fa-chart-pie"></i></span>
                     <div>
-                        <h2 class="font-bold text-slate-800 text-lg">試卷庫數據完整度報告 (Data Completeness)</h2>
-                        <p class="text-xs text-slate-500 mt-1">系統自動偵測數據庫中的學年，並核對所有年級與考評卷目是否已成功錄入。</p>
+                        <h2 class="font-bold text-slate-800 dark:text-slate-200 text-lg">試卷庫數據完整度報告</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">點擊表格內的 <span class="text-red-500 font-bold">❌ 未錄入</span> 圖示，即可瞬間跳轉錄入。</p>
                     </div>
                 </div>
-                <button onclick="renderReport()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-bold transition-colors flex items-center gap-2">
-                    <i class="fa-solid fa-rotate-right"></i> 重新計算
-                </button>
+                
+                <!-- ⚡ V1.1 新增：動態學年選單 -->
+                <div class="flex items-center gap-2">
+                    <label class="text-xs font-bold text-slate-500 dark:text-slate-400">選擇檢查學年：</label>
+                    <select id="report-year-select" onchange="renderReport()" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-purple-500 transition-colors cursor-pointer shadow-sm">
+                        <!-- 動態生成 -->
+                    </select>
+                </div>
             </div>
 
             <div id="report-container" class="space-y-8">
-                <!-- 報告表格會由 JS 動態注入 -->
+                <!-- 單一年份表格 -->
             </div>
         </main>
 
-        <!-- 頁尾 ⚡ 更新為 Version 1.01 -->
-        <footer class="bg-slate-100 border-t border-slate-200 text-center py-4 text-xs text-slate-400 mt-auto">
-            Version 1.01 | &copy; Ho Yu College English Department
+        <!-- 頁尾 -->
+        <footer class="bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-center py-4 text-xs text-slate-400 mt-auto z-10 relative">
+            Version 1.1 (Golden Standard) | &copy; Ho Yu College English Department
         </footer>
     </div>
 
-    <!-- 🛡️ 管理員安全提交驗證彈窗 -->
+    <!-- 🛡️ V1.1 管理員安全驗證彈窗 (多功能) -->
     <div id="admin-lock-modal" class="fixed inset-0 bg-[#0f172a]/70 backdrop-blur-sm z-50 flex justify-center items-center hidden opacity-0 transition-opacity duration-200">
-        <div class="bg-white p-6 rounded-2xl shadow-2xl border border-slate-100 w-full max-w-sm text-center m-4 space-y-4 relative">
-            <button onclick="closeAdminModal()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 transition-colors"><i class="fa-solid fa-xmark"></i></button>
-            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-xl">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 w-full max-w-sm text-center m-4 space-y-4 relative">
+            <button onclick="closeAdminModal()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            <div id="admin-modal-icon" class="w-12 h-12 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto text-xl transition-colors">
                 <i class="fa-solid fa-user-shield"></i>
             </div>
             <div>
-                <h3 class="font-bold text-slate-800 text-base">需要管理員安全授權</h3>
-                <p class="text-[11px] text-slate-500 mt-1">此操作會直接修改 Google Sheet 數據庫，請輸入管理員密碼以確認提交：</p>
+                <h3 id="admin-modal-title" class="font-bold text-slate-800 dark:text-slate-200 text-base">需要管理員安全授權</h3>
+                <p id="admin-modal-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">此操作會直接修改 Google Sheet 數據庫，請輸入 1001 以確認：</p>
             </div>
             <div class="space-y-3">
-                <input type="password" id="admin-password-input" placeholder="請輸入管理員 4 位密碼" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-center text-sm tracking-widest font-bold focus:outline-none focus:border-emerald-500 transition-all">
-                <button onclick="verifyAdminPassword()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-emerald-500/20">
-                    驗證並安全寫入
+                <input type="password" id="admin-password-input" placeholder="請輸入管理員 4 位密碼" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-center text-sm tracking-widest font-bold focus:outline-none focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100">
+                <button id="btn-admin-verify" onclick="verifyAdminPassword()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-bold transition-all shadow-md">
+                    驗證並執行
                 </button>
-                <p id="admin-password-error" class="text-red-500 text-[10px] font-bold hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> 管理員密碼錯誤，請重新輸入！</p>
+                <p id="admin-password-error" class="text-red-500 text-[10px] font-bold hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> 管理員密碼錯誤！</p>
             </div>
         </div>
     </div>
@@ -290,69 +298,62 @@
          JavaScript 邏輯
          ========================================== -->
     <script>
-        // 🔑 專屬 GAS 網頁應用程式部署 URL
+        // 🔑 你的 GAS Web App URL
         const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzTt1cUiB23noKG5S8vCWID4pKwGEseIHT5-ZcJQ5YB3qQPx0_Z20a0Jz8IFazAh22idw/exec"; 
 
         let localDatabase = [];
         let filteredDatabase = []; 
         let currentPage = 1;
         const CARDS_PER_PAGE = 9; 
-
         let existingDatabaseTags = new Set();
+        
+        // ⚡ V1.1: 狀態追蹤變數
+        let currentEditId = null; 
+        let pendingAdminAction = null; // 'save' | 'update' | 'delete'
+        let pendingDeleteId = null;
 
         const EXAM_RULES = {
-            "S1-S5": {
-                "Term 1 UT": ["Paper 1", "Paper 3"],
-                "Term 1 Exam": ["Paper 1", "Paper 2", "Paper 3", "Paper 4"],
-                "Term 2 UT": ["Paper 1", "Paper 2"],
-                "Term 2 Exam": ["Paper 1", "Paper 2", "Paper 3", "Paper 4"]
-            },
-            "S6": {
-                "Term 1 Exam": ["Paper 1", "Paper 2", "Paper 3", "Paper 4"],
-                "Mock Exam": ["Paper 1", "Paper 2", "Paper 3", "Paper 4"]
-            }
+            "S1-S5": { "Term 1 UT": ["Paper 1", "Paper 3"], "Term 1 Exam": ["Paper 1", "Paper 2", "Paper 3", "Paper 4"], "Term 2 UT": ["Paper 1", "Paper 2"], "Term 2 Exam": ["Paper 1", "Paper 2", "Paper 3", "Paper 4"] },
+            "S6": { "Term 1 Exam": ["Paper 1", "Paper 2", "Paper 3", "Paper 4"], "Mock Exam": ["Paper 1", "Paper 2", "Paper 3", "Paper 4"] }
         };
 
         window.addEventListener('DOMContentLoaded', () => {
-            // V1.01 移除 Demo 提示條的顯示邏輯，若無 GAS URL 會在提交時直接報錯。
             if (GAS_WEB_APP_URL) {
                 const banner = document.getElementById('demo-banner');
                 if(banner) banner.classList.add('hidden');
             }
-            document.getElementById('password-input').addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') verifyPassword();
-            });
-            document.getElementById('admin-password-input').addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') verifyAdminPassword();
-            });
+            document.getElementById('password-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') verifyPassword(); });
+            document.getElementById('admin-password-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') verifyAdminPassword(); });
+            document.addEventListener('click', (e) => { if (!e.target.closest('.autocomplete-container')) closeAllAutocompleteLists(); });
             
-            document.addEventListener('click', (e) => {
-                if (!e.target.closest('.autocomplete-container')) {
-                    closeAllAutocompleteLists();
-                }
-            });
-
-            initAcademicYearsAndUI(); 
-            onIngestGradeChange(); 
+            initTheme(); initAcademicYearsAndUI(); onIngestGradeChange(); 
         });
 
+        function initTheme() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark'); updateThemeIcon(true);
+            } else {
+                document.documentElement.classList.remove('dark'); updateThemeIcon(false);
+            }
+        }
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light'); updateThemeIcon(isDark);
+        }
+        function updateThemeIcon(isDark) {
+            document.getElementById('theme-toggle-icon').className = isDark ? "fa-solid fa-sun text-lg text-amber-400" : "fa-solid fa-moon text-lg text-slate-300";
+        }
+
         function initAcademicYearsAndUI() {
-            const now = new Date();
-            const currentYear = now.getFullYear();
-            const currentMonth = now.getMonth() + 1; 
+            const now = new Date(); const currentYear = now.getFullYear(); const currentMonth = now.getMonth() + 1; 
             let schoolYearStart = currentMonth >= 9 ? currentYear : currentYear - 1;
             const currentAcademicYear = `${schoolYearStart}-${schoolYearStart + 1}`;
-
-            const ingestYearInput = document.getElementById('ingest-year');
-            if (ingestYearInput) ingestYearInput.value = currentAcademicYear; 
-
-            const settingYearInput = document.getElementById('setting-exam-year');
-            if (settingYearInput) settingYearInput.value = currentAcademicYear; 
+            document.getElementById('ingest-year').value = currentAcademicYear; 
+            document.getElementById('setting-exam-year').value = currentAcademicYear; 
         }
 
         function verifyPassword() {
-            const password = document.getElementById('password-input').value;
-            if (password === "2109") {
+            if (document.getElementById('password-input').value === "2109") {
                 document.getElementById('lock-screen').classList.add('hidden');
                 const mainSys = document.getElementById('main-system');
                 mainSys.classList.remove('hidden');
@@ -360,250 +361,117 @@
                 loadDatabaseData();
             } else {
                 const err = document.getElementById('password-error');
-                err.classList.remove('hidden');
-                err.classList.add('animate-shake');
-                setTimeout(() => { err.classList.remove('animate-shake'); }, 1000);
+                err.classList.remove('hidden'); err.classList.add('animate-shake');
+                setTimeout(() => err.classList.remove('animate-shake'), 1000);
             }
         }
 
         function switchTab(tabName) {
-            const tabs = ['dashboard', 'ingest', 'report'];
-            tabs.forEach(t => {
+            if (tabName !== 'ingest' && currentEditId) cancelEditMode(); // 切換分頁自動取消編輯狀態
+
+            ['dashboard', 'ingest', 'report'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-${t}-btn`);
-                btn.className = "px-4 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-all whitespace-nowrap";
+                document.getElementById(`tab-${t}-btn`).className = "px-4 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-all whitespace-nowrap";
             });
 
             document.getElementById(`tab-${tabName}`).classList.remove('hidden');
             const activeBtn = document.getElementById(`tab-${tabName}-btn`);
             
-            if (tabName === 'dashboard') {
-                activeBtn.className = "px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white transition-all whitespace-nowrap";
-            } else if (tabName === 'ingest') {
-                activeBtn.className = "px-4 py-2 text-sm font-medium rounded-lg bg-emerald-600 text-white transition-all whitespace-nowrap";
-            } else if (tabName === 'report') {
+            if (tabName === 'dashboard') activeBtn.className = "px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white transition-all whitespace-nowrap";
+            else if (tabName === 'ingest') activeBtn.className = "px-4 py-2 text-sm font-medium rounded-lg bg-emerald-600 text-white transition-all whitespace-nowrap";
+            else if (tabName === 'report') {
                 activeBtn.className = "px-4 py-2 text-sm font-medium rounded-lg bg-purple-600 text-white transition-all whitespace-nowrap";
-                renderReport(); 
+                populateReportDropdown(); renderReport(); 
             }
         }
 
         async function loadDatabaseData() {
             if (GAS_WEB_APP_URL) {
                 try {
-                    const response = await fetch(GAS_WEB_APP_URL, {
-                        method: 'POST',
-                        body: JSON.stringify({ action: "getDatabase" })
-                    });
+                    const response = await fetch(GAS_WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: "getDatabase" }) });
                     const res = await response.json();
-                    if (res.success) {
-                        localDatabase = res.data;
-                    }
-                } catch (e) {
-                    console.error("無法讀取 Google Sheet 數據庫: ", e.message);
-                }
+                    if (res.success) localDatabase = res.data;
+                } catch (e) { console.error("無法讀取 Google Sheet: ", e.message); }
             }
-            populateYearFilter();
-            extractAllExistingTags(); 
-            filterData();
-            renderReport(); 
+            populateYearFilter(); extractAllExistingTags(); filterData(); populateReportDropdown();
         }
 
-        function renderReport() {
-            const container = document.getElementById('report-container');
-            container.innerHTML = '';
-            
-            const years = [...new Set(localDatabase.map(d => d.Year).filter(Boolean))];
-            years.sort((a, b) => {
-                const yearA = parseInt(a.split('-')[0], 10);
-                const yearB = parseInt(b.split('-')[0], 10);
-                return yearB - yearA;
-            });
-            
-            if (years.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-16 bg-white rounded-2xl border border-slate-200">
-                        <i class="fa-solid fa-folder-open text-slate-300 text-5xl mb-3"></i>
-                        <p class="text-slate-500 font-medium">數據庫暫無任何試卷資料</p>
-                    </div>`;
-                return;
-            }
-            
-            years.forEach(year => {
-                const yearData = localDatabase.filter(d => d.Year === year);
-                
-                let html = `
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div class="bg-slate-800 px-6 py-4 flex justify-between items-center">
-                            <h3 class="text-base font-bold text-white tracking-wider">
-                                <i class="fa-solid fa-calendar-days text-blue-400 mr-2"></i>學年：${year}
-                            </h3>
-                            <span class="bg-slate-700 text-white text-[10px] px-2.5 py-1 rounded-md font-bold">已收錄 ${yearData.length} 份紀錄</span>
-                        </div>
-                        <div class="p-0 overflow-x-auto">
-                            <table class="w-full text-left border-collapse text-xs whitespace-nowrap min-w-[700px]">
-                                <thead>
-                                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
-                                        <th class="px-4 py-3 font-bold border-r border-slate-200 w-16 text-center shadow-sm">年級</th>
-                                        <th class="px-4 py-3 font-bold border-r border-slate-200 w-1/5">Term 1 UT</th>
-                                        <th class="px-4 py-3 font-bold border-r border-slate-200 w-1/5">Term 1 Exam</th>
-                                        <th class="px-4 py-3 font-bold border-r border-slate-200 w-1/5">Term 2 UT</th>
-                                        <th class="px-4 py-3 font-bold border-r border-slate-200 w-1/5">Term 2 Exam</th>
-                                        <th class="px-4 py-3 font-bold w-1/5">Mock Exam</th>
-                                    </tr>
-                                </thead>
-                                <tbody>`;
-                
-                const grades = ["S1", "S2", "S3", "S4", "S5", "S6"];
-                grades.forEach(grade => {
-                    html += `<tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
-                                <td class="px-4 py-4 font-bold text-slate-700 border-r border-slate-200 text-center bg-slate-50">${grade}</td>`;
-                    
-                    const examTypes = ["Term 1 UT", "Term 1 Exam", "Term 2 UT", "Term 2 Exam", "Mock Exam"];
-                    examTypes.forEach(exam => {
-                        html += `<td class="px-4 py-3 border-r border-slate-100 align-top">`;
-                        
-                        let ruleGroup = grade === "S6" ? EXAM_RULES["S6"] : EXAM_RULES["S1-S5"];
-                        let requiredPapers = ruleGroup[exam] || [];
-                        
-                        if (requiredPapers.length === 0) {
-                            html += `<div class="flex items-center justify-center h-full pt-1"><span class="text-slate-300 text-[10px] bg-slate-100 px-2 py-0.5 rounded">- 不適用 -</span></div>`;
-                        } else {
-                            html += `<div class="flex flex-wrap gap-1.5">`;
-                            requiredPapers.forEach(paper => {
-                                const exists = yearData.some(d => d.Grade === grade && d.ExamType === exam && d.Paper === paper);
-                                if (exists) {
-                                    html += `<span class="px-2 py-1 bg-emerald-100 text-emerald-700 border border-emerald-200 rounded text-[9px] font-bold shadow-sm" title="已錄入"><i class="fa-solid fa-check mr-1"></i>${paper}</span>`;
-                                } else {
-                                    html += `<span class="px-2 py-1 bg-red-50 text-red-400 border border-red-100 rounded text-[9px] font-semibold" title="未錄入"><i class="fa-solid fa-xmark mr-1"></i>${paper}</span>`;
-                                }
-                            });
-                            html += `</div>`;
-                        }
-                        html += `</td>`;
-                    });
-                    
-                    html += `</tr>`;
-                });
-                
-                html += `       </tbody>
-                            </table>
-                        </div>
-                    </div>`;
-                
-                container.innerHTML += html;
-            });
+        // ⚡ V1.1: 標籤標準化 (Title Case & Trim & Replace comma)
+        function normalizeTags(tagString) {
+            if (!tagString) return "";
+            tagString = tagString.replace(/，/g, ','); // 全形轉半形
+            return [...new Set(tagString.split(',').map(t => {
+                let trimT = t.trim();
+                if (!trimT) return "";
+                return trimT.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+            }).filter(Boolean))].join(', ');
         }
 
-        function extractAllExistingTags() {
-            existingDatabaseTags.clear();
-            const defaultTags = ["Environment", "Technology", "Health", "Social Media", "Education", "Sports", "E-sports", "Culture", "Science", "Business", "Tourism"];
-            defaultTags.forEach(t => existingDatabaseTags.add(t));
-
-            localDatabase.forEach(item => {
-                if (item.ApprovedTags) {
-                    item.ApprovedTags.split(',').forEach(tag => {
-                        const cleanTag = tag.trim();
-                        if (cleanTag) existingDatabaseTags.add(cleanTag);
-                    });
-                }
-                try {
-                    const passages = typeof item.PassageDetails === 'string' ? JSON.parse(item.PassageDetails) : item.PassageDetails;
-                    if (Array.isArray(passages)) {
-                        passages.forEach(p => {
-                            if (p.tag) {
-                                p.tag.split(',').forEach(tag => {
-                                    const cleanTag = tag.trim();
-                                    if (cleanTag) existingDatabaseTags.add(cleanTag);
-                                });
-                            }
-                        });
-                    }
-                } catch (e) {}
+        // ⚡ V1.1: CSV 匯出功能
+        function exportToCSV() {
+            if (filteredDatabase.length === 0) return alert("當前沒有符合條件的試卷資料可匯出！");
+            
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; // 支援中文 Excel
+            csvContent += "Year,Grade,Exam Type,Paper,Main Theme,Tags,Text Types\n";
+            
+            filteredDatabase.forEach(row => {
+                let cleanTags = row.ApprovedTags ? row.ApprovedTags.replace(/"/g, '""') : '';
+                let cleanTheme = row.MainTheme ? row.MainTheme.replace(/"/g, '""') : '';
+                let rowStr = `"${row.Year}","${row.Grade}","${row.ExamType}","${row.Paper}","${cleanTheme}","${cleanTags}","${row.TextTypes}"`;
+                csvContent += rowStr + "\n";
             });
+
+            var encodedUri = encodeURI(csvContent);
+            var link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Ho_Yu_College_Exam_Report.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
 
         function populateYearFilter() {
             const yearFilterSelect = document.getElementById('filter-year');
-            if (!yearFilterSelect) return;
-
-            const years = localDatabase.map(item => item.Year).filter(Boolean);
-            const uniqueYears = [...new Set(years)];
-            
-            uniqueYears.sort((a, b) => {
-                const yearA = parseInt(a.split('-')[0], 10);
-                const yearB = parseInt(b.split('-')[0], 10);
-                return yearB - yearA;
-            });
-
+            const years = [...new Set(localDatabase.map(item => item.Year).filter(Boolean))];
+            years.sort((a, b) => parseInt(b.split('-')[0]) - parseInt(a.split('-')[0]));
             yearFilterSelect.innerHTML = '<option value="">所有歷史年份</option>';
-            uniqueYears.forEach(year => {
-                const opt = document.createElement('option');
-                opt.value = year;
-                opt.textContent = year;
+            years.forEach(y => {
+                const opt = document.createElement('option'); opt.value = y; opt.textContent = y;
                 yearFilterSelect.appendChild(opt);
             });
         }
 
-        function getStartYearInt(academicYearStr) { return academicYearStr ? parseInt(academicYearStr.split('-')[0], 10) : 0; }
-        function getGradeNum(gradeStr) { return gradeStr ? parseInt(gradeStr.replace('S', ''), 10) : 0; }
-
         function checkClashStatus(itemYear, itemGrade, currentYear, currentGrade) {
-            const iYearInt = getStartYearInt(itemYear);
-            const iGradeNum = getGradeNum(itemGrade);
-            const cYearInt = getStartYearInt(currentYear);
-            const cGradeNum = getGradeNum(currentGrade);
-
-            if (itemYear === currentYear && itemGrade === currentGrade) {
-                return { clashed: true, reason: "同年同級重複 (Same Year & Grade)" };
-            }
-            const yearDiff = cYearInt - iYearInt;
+            const iY = parseInt(itemYear.split('-')[0]); const iG = parseInt(itemGrade.replace('S', ''));
+            const cY = parseInt(currentYear.split('-')[0]); const cG = parseInt(currentGrade.replace('S', ''));
+            if (itemYear === currentYear && itemGrade === currentGrade) return { clashed: true, reason: "同年同級重複 (Same Year & Grade)" };
+            const yearDiff = cY - iY;
             if (yearDiff >= 1 && yearDiff <= 3) {
-                if (iGradeNum === cGradeNum) {
-                    return { clashed: true, reason: `3年期內【同級】重複 (${yearDiff}年前的 ${itemGrade})` };
-                }
-                if (iGradeNum === (cGradeNum - yearDiff)) {
-                    return { clashed: true, reason: `3年期內【學生歷史年級】重合 (學生 ${yearDiff}年前在 ${itemGrade} 已考過此主題)` };
-                }
+                if (iG === cG) return { clashed: true, reason: `3年期內【同級】重複 (${yearDiff}年前的 ${itemGrade})` };
+                if (iG === (cG - yearDiff)) return { clashed: true, reason: `3年期內【學生歷史年級】重合 (學生 ${yearDiff}年前在 ${itemGrade} 已考過)` };
             }
             return { clashed: false };
         }
 
         function filterData() {
-            const searchVal = document.getElementById('search-input').value.toLowerCase().trim();
-            const yearVal = document.getElementById('filter-year').value;
-            const gradeVal = document.getElementById('filter-grade').value;
-            const examTypeVal = document.getElementById('filter-exam-type').value;
-            const paperVal = document.getElementById('filter-paper').value;
+            const s = document.getElementById('search-input').value.toLowerCase().trim();
+            const y = document.getElementById('filter-year').value;
+            const g = document.getElementById('filter-grade').value;
+            const e = document.getElementById('filter-exam-type').value;
+            const p = document.getElementById('filter-paper').value;
 
             filteredDatabase = localDatabase.filter(item => {
-                const matchYear = !yearVal || item.Year === yearVal;
-                const matchGrade = !gradeVal || item.Grade === gradeVal;
-                const matchExamType = !examTypeVal || item.ExamType === examTypeVal;
-                const matchPaper = !paperVal || item.Paper === paperVal;
-
-                const searchString = [
-                    item.MainTheme,
-                    item.ApprovedTags,
-                    item.TextTypes,
-                    item.PassageDetails
-                ].join(' ').toLowerCase();
-
-                const matchSearch = !searchVal || searchString.includes(searchVal);
-
-                return matchYear && matchGrade && matchExamType && matchPaper && matchSearch;
+                const searchStr = [item.MainTheme, item.ApprovedTags, item.TextTypes, item.PassageDetails].join(' ').toLowerCase();
+                return (!y || item.Year === y) && (!g || item.Grade === g) && (!e || item.ExamType === e) && (!p || item.Paper === p) && (!s || searchStr.includes(s));
             });
-
-            currentPage = 1;
-            renderCardsForPage();
+            currentPage = 1; renderCardsForPage();
         }
 
         function renderCardsForPage() {
-            const grid = document.getElementById('cards-grid');
-            grid.innerHTML = '';
+            const grid = document.getElementById('cards-grid'); grid.innerHTML = '';
+            const total = filteredDatabase.length;
 
-            const totalRecords = filteredDatabase.length;
-
-            if (totalRecords === 0) {
+            if (total === 0) {
                 document.getElementById('no-results').classList.remove('hidden');
                 document.getElementById('pagination-controls').classList.add('hidden');
                 return;
@@ -612,479 +480,426 @@
                 document.getElementById('pagination-controls').classList.remove('hidden');
             }
 
-            const totalPages = Math.ceil(totalRecords / CARDS_PER_PAGE);
-            if (currentPage > totalPages) currentPage = totalPages;
-            if (currentPage < 1) currentPage = 1;
-
-            const startIndex = (currentPage - 1) * CARDS_PER_PAGE;
-            const endIndex = Math.min(startIndex + CARDS_PER_PAGE, totalRecords);
-            const pageData = filteredDatabase.slice(startIndex, endIndex);
-
-            const curSettingYear = document.getElementById('setting-exam-year').value.trim();
-            const curSettingGrade = document.getElementById('setting-exam-grade').value;
-            const searchVal = document.getElementById('search-input').value.trim();
+            const totalPages = Math.ceil(total / CARDS_PER_PAGE);
+            if (currentPage > totalPages) currentPage = totalPages; if (currentPage < 1) currentPage = 1;
+            const pageData = filteredDatabase.slice((currentPage - 1) * CARDS_PER_PAGE, currentPage * CARDS_PER_PAGE);
+            
+            const curY = document.getElementById('setting-exam-year').value.trim();
+            const curG = document.getElementById('setting-exam-grade').value;
+            const sVal = document.getElementById('search-input').value.trim();
 
             pageData.forEach((item, pageIndex) => {
-                const globalIndex = startIndex + pageIndex; 
-                
+                const globalIndex = (currentPage - 1) * CARDS_PER_PAGE + pageIndex; 
                 const tags = item.ApprovedTags ? item.ApprovedTags.split(',').map(t => t.trim()).filter(Boolean) : [];
                 const textTypes = item.TextTypes ? item.TextTypes.split(',').map(t => t.trim()).filter(Boolean) : [];
                 
                 let passagesList = [];
-                try {
-                    passagesList = typeof item.PassageDetails === 'string' ? JSON.parse(item.PassageDetails) : item.PassageDetails;
-                } catch (e) {
-                    passagesList = [{ title: "試卷詳情", extract: item.PassageDetails, genre: "N/A", tag: "" }];
-                }
+                try { passagesList = typeof item.PassageDetails === 'string' ? JSON.parse(item.PassageDetails) : item.PassageDetails; } 
+                catch (e) { passagesList = [{ title: "試卷詳情", extract: item.PassageDetails, genre: "N/A", tag: "" }]; }
 
-                const clashCheck = checkClashStatus(item.Year, item.Grade, curSettingYear, curSettingGrade);
-                const isClashed = (searchVal !== "") && clashCheck.clashed;
+                const isClashed = (sVal !== "") && checkClashStatus(item.Year, item.Grade, curY, curG).clashed;
+                const clashReason = isClashed ? checkClashStatus(item.Year, item.Grade, curY, curG).reason : "";
 
-                let cardClass = "bg-white border-slate-100 shadow-sm hover:shadow-md";
-                let titleColor = "text-slate-800";
-                let warningBadge = "";
+                let cardClass = isClashed ? "bg-red-50 dark:bg-red-950/20 border-red-300 dark:border-red-900/50 shadow-md animate-shake" : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md";
+                let titleColor = isClashed ? "text-red-900 dark:text-red-400 font-bold" : "text-slate-800 dark:text-slate-200";
 
-                if (isClashed) {
-                    cardClass = "bg-red-50 border-red-300 shadow-red-100 shadow-md animate-shake";
-                    titleColor = "text-red-900 font-bold";
-                    warningBadge = `
-                        <div class="bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-full flex items-center gap-1">
-                            <i class="fa-solid fa-circle-exclamation"></i> 撞題警告: ${clashCheck.reason}
-                        </div>
-                    `;
-                }
-
-                const paperColors = {
-                    "Paper 1": "bg-sky-50 text-sky-700 border-sky-100",
-                    "Paper 2": "bg-emerald-50 text-emerald-700 border-emerald-100",
-                    "Paper 3": "bg-indigo-50 text-indigo-700 border-indigo-100",
-                    "Paper 4": "bg-purple-50 text-purple-700 border-purple-100"
-                };
-                const badgeColor = paperColors[item.Paper] || "bg-slate-50 text-slate-700 border-slate-100";
-
-                const card = document.createElement('div');
-                card.className = `${cardClass} rounded-2xl border transition-all duration-300 overflow-hidden flex flex-col`;
+                const paperColors = { "Paper 1": "bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border-sky-100 dark:border-sky-900/50", "Paper 2": "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/50", "Paper 3": "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border-indigo-100 dark:border-indigo-900/50", "Paper 4": "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border-purple-100 dark:border-purple-900/50" };
+                const badgeColor = paperColors[item.Paper] || "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-100 dark:border-slate-700";
                 
                 let displayTheme = item.MainTheme;
-                if (item.MainTheme === "Multiple Themes (Paper 1)" || item.MainTheme === "Reading Passages 綜合主題") displayTheme = "Reading Passages 綜合主題";
-                else if (item.MainTheme === "Multiple Themes (Paper 2)" || item.MainTheme === "Writing Tasks 綜合主題") displayTheme = "Writing Tasks 綜合主題";
-                else if (item.MainTheme === "Multiple Themes (Paper 3)" || item.MainTheme === "Listening Tasks 綜合主題") displayTheme = "Listening Tasks 綜合主題";
-                else if (item.MainTheme === "Multiple Themes (Paper 4)" || item.MainTheme === "Speaking Tasks 綜合主題") displayTheme = "Speaking Tasks 綜合主題";
+                if(item.Paper.startsWith("Paper")) { displayTheme = item.Paper + " Tasks 綜合主題"; if(item.Paper==="Paper 1") displayTheme = "Reading Passages 綜合主題"; }
+
+                const card = document.createElement('div');
+                // ⚡ V1.1 寫入 data-paper-id 以備編輯刪除
+                card.className = `${cardClass} rounded-2xl border transition-all duration-300 overflow-hidden flex flex-col relative group`;
+                card.setAttribute('data-paper-id', item.ID || "");
 
                 card.innerHTML = `
                     <div class="p-5 flex-grow space-y-4">
+                        <!-- ⚡ 隱藏的編輯/刪除浮動按鈕 -->
+                        <div class="absolute top-4 right-4 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="triggerAdminAction('update', '${item.ID}')" class="w-7 h-7 flex items-center justify-center bg-blue-100 hover:bg-blue-600 text-blue-600 hover:text-white rounded-md transition-colors shadow-sm" title="編輯這筆資料"><i class="fa-solid fa-pen text-xs"></i></button>
+                            <button onclick="triggerAdminAction('delete', '${item.ID}')" class="w-7 h-7 flex items-center justify-center bg-red-100 hover:bg-red-600 text-red-600 hover:text-white rounded-md transition-colors shadow-sm" title="刪除這筆資料"><i class="fa-solid fa-trash text-xs"></i></button>
+                        </div>
+
                         <div class="flex flex-col gap-2">
-                            <div class="flex justify-between items-start gap-2">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="px-2 py-0.5 bg-slate-200/60 text-slate-700 font-bold text-xs rounded-md">${item.Year}</span>
-                                    <span class="px-2 py-0.5 bg-slate-200/60 text-slate-700 font-bold text-xs rounded-md">${item.Grade}</span>
-                                    ${item.ExamType ? `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[10px] font-bold rounded">${item.ExamType}</span>` : ''}
+                            <div class="flex justify-between items-start gap-2 pr-16">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 bg-slate-200/60 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-md">${item.Year}</span>
+                                    <span class="px-2 py-0.5 bg-slate-200/60 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-md">${item.Grade}</span>
+                                    <span class="px-2 py-0.5 bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-400 text-[10px] font-bold rounded">${item.ExamType}</span>
                                 </div>
-                                <span class="px-2.5 py-0.5 border text-xs font-bold rounded-md ${badgeColor}">${item.Paper}</span>
                             </div>
-                            ${warningBadge}
+                            ${isClashed ? `<div class="bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-full flex w-max items-center gap-1 mt-1"><i class="fa-solid fa-circle-exclamation"></i> 撞題: ${clashReason}</div>` : ''}
                         </div>
-
-                        <div>
-                            <h3 class="font-bold text-base transition-colors ${titleColor}">${displayTheme}</h3>
-                        </div>
-
+                        <div><h3 class="font-bold text-base ${titleColor} flex items-center gap-2"><span class="px-2 py-0.5 border text-[10px] font-bold rounded-md ${badgeColor}">${item.Paper}</span> ${displayTheme}</h3></div>
                         <div class="flex flex-wrap gap-1">
-                            ${tags.map(tag => `<span class="px-2 py-0.5 bg-blue-50 text-blue-600 text-[10px] font-semibold rounded-full"><i class="fa-solid fa-hashtag text-[8px] mr-0.5"></i>${tag}</span>`).join('')}
-                            ${textTypes.map(t => `<span class="px-2 py-0.5 bg-amber-50 text-amber-600 text-[10px] font-semibold rounded-full"><i class="fa-solid fa-file-lines text-[8px] mr-0.5"></i>${t}</span>`).join('')}
+                            ${tags.map(tag => `<span class="px-2 py-0.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-[10px] font-semibold rounded-full"><i class="fa-solid fa-hashtag text-[8px] mr-0.5"></i>${tag}</span>`).join('')}
+                            ${textTypes.map(t => `<span class="px-2 py-0.5 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 text-[10px] font-semibold rounded-full"><i class="fa-solid fa-file-lines text-[8px] mr-0.5"></i>${t}</span>`).join('')}
                         </div>
                     </div>
-
-                    <button onclick="toggleAccordion(${globalIndex})" class="w-full px-5 py-3 border-t border-slate-100 hover:bg-slate-50 text-left text-xs font-semibold text-slate-500 flex justify-between items-center transition-colors">
+                    <button onclick="toggleAccordion(${globalIndex})" class="w-full px-5 py-3 border-t border-slate-100 dark:border-slate-850 hover:bg-slate-50 dark:hover:bg-slate-800/30 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 flex justify-between items-center transition-colors">
                         <span><i class="fa-solid fa-list mr-1"></i> 共 ${passagesList.length} 個分析細節</span>
                         <i id="arrow-${globalIndex}" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
                     </button>
-
-                    <div id="accordion-${globalIndex}" class="hidden bg-slate-50/50 border-t border-slate-100 px-5 py-4 space-y-3">
-                        ${passagesList.map((pass, pIdx) => `
-                            <div class="bg-white p-3.5 rounded-xl border border-slate-100 shadow-sm space-y-1.5">
+                    <div id="accordion-${globalIndex}" class="hidden bg-slate-50/50 dark:bg-slate-950/40 border-t border-slate-100 dark:border-slate-850 px-5 py-4 space-y-3">
+                        ${passagesList.map(pass => `
+                            <div class="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-1.5">
                                 <div class="flex justify-between items-start gap-2">
-                                    <h4 class="font-bold text-xs text-slate-800 flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>
-                                        ${pass.title}
-                                    </h4>
+                                    <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>${pass.title}</h4>
                                     <div class="flex gap-1">
-                                        ${pass.tag ? `<span class="text-[9px] font-bold bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded"><i class="fa-solid fa-hashtag mr-0.5"></i>${pass.tag}</span>` : ''}
-                                        ${pass.genre && pass.genre !== 'N/A' ? `<span class="text-[9px] font-bold bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded">${pass.genre}</span>` : ''}
+                                        ${pass.tag ? `<span class="text-[9px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 px-1.5 py-0.5 rounded">${pass.tag}</span>` : ''}
+                                        ${pass.genre && pass.genre !== 'N/A' ? `<span class="text-[9px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 px-1.5 py-0.5 rounded">${pass.genre}</span>` : ''}
                                     </div>
                                 </div>
-                                <p class="text-xs text-slate-500 leading-relaxed">${pass.extract}</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${pass.extract}</p>
                             </div>
                         `).join('')}
                     </div>
                 `;
                 grid.appendChild(card);
             });
-
-            document.getElementById('page-info').textContent = `第 ${currentPage} / ${totalPages} 頁 (共 ${totalRecords} 筆)`;
+            document.getElementById('page-info').textContent = `第 ${currentPage} / ${totalPages} 頁 (共 ${total} 筆)`;
             document.getElementById('prev-page-btn').disabled = (currentPage === 1);
             document.getElementById('next-page-btn').disabled = (currentPage === totalPages);
         }
 
-        function changePage(direction) {
-            currentPage += direction;
-            renderCardsForPage();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
+        function changePage(direction) { currentPage += direction; renderCardsForPage(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
         function toggleAccordion(index) {
-            const acc = document.getElementById(`accordion-${index}`);
-            const arrow = document.getElementById(`arrow-${index}`);
-            if (acc && acc.classList.contains('hidden')) {
-                acc.classList.remove('hidden');
-                arrow.classList.add('rotate-180');
-            } else if (acc) {
-                acc.classList.add('hidden');
-                arrow.classList.remove('rotate-180');
-            }
+            const acc = document.getElementById(`accordion-${index}`); const arrow = document.getElementById(`arrow-${index}`);
+            acc.classList.toggle('hidden'); arrow.classList.toggle('rotate-180');
         }
 
-        function onIngestGradeChange() {
-            const grade = document.getElementById('ingest-grade').value;
-            const examTypeSelect = document.getElementById('ingest-exam-type');
-            const isS6 = grade === "S6";
-            const ruleGroup = isS6 ? EXAM_RULES["S6"] : EXAM_RULES["S1-S5"];
+        // =========================================================
+        // ⚡ V1.1: 完整度報告 & 智能跳轉 (Tab 3 動態下拉清單)
+        // =========================================================
+        function populateReportDropdown() {
+            const select = document.getElementById('report-year-select');
+            const currentVal = select.value;
+            const years = [...new Set(localDatabase.map(d => d.Year).filter(Boolean))].sort((a,b) => parseInt(b)-parseInt(a));
             
-            examTypeSelect.innerHTML = "";
-            Object.keys(ruleGroup).forEach(type => {
-                const opt = document.createElement('option');
-                opt.value = type;
-                opt.textContent = type;
-                examTypeSelect.appendChild(opt);
+            select.innerHTML = '';
+            if (years.length === 0) { select.innerHTML = '<option value="">無學年資料</option>'; return; }
+            
+            years.forEach(y => { const opt = document.createElement('option'); opt.value = y; opt.textContent = y; select.appendChild(opt); });
+            if (years.includes(currentVal)) select.value = currentVal;
+        }
+
+        function renderReport() {
+            const container = document.getElementById('report-container'); container.innerHTML = '';
+            const selectedYear = document.getElementById('report-year-select').value;
+            if (!selectedYear) {
+                container.innerHTML = `<div class="text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800"><p class="text-slate-500 dark:text-slate-400">數據庫暫無任何試卷資料</p></div>`; return;
+            }
+            
+            const yearData = localDatabase.filter(d => d.Year === selectedYear);
+            let html = `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div class="bg-slate-800 dark:bg-slate-850 px-6 py-4 flex justify-between items-center border-b dark:border-slate-800">
+                        <h3 class="text-base font-bold text-white tracking-wider"><i class="fa-solid fa-calendar-days text-blue-400 mr-2"></i>學年：${selectedYear}</h3>
+                        <span class="bg-slate-700 dark:bg-slate-800 text-white text-[10px] px-2.5 py-1 rounded-md font-bold">已收錄 ${yearData.length} 份紀錄</span>
+                    </div>
+                    <div class="p-0 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs whitespace-nowrap min-w-[700px]">
+                            <thead><tr class="bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+                                <th class="px-4 py-3 font-bold border-r border-slate-200 dark:border-slate-800 w-16 text-center">年級</th>
+                                <th class="px-4 py-3 font-bold border-r border-slate-200 dark:border-slate-800 w-1/5">Term 1 UT</th>
+                                <th class="px-4 py-3 font-bold border-r border-slate-200 dark:border-slate-800 w-1/5">Term 1 Exam</th>
+                                <th class="px-4 py-3 font-bold border-r border-slate-200 dark:border-slate-800 w-1/5">Term 2 UT</th>
+                                <th class="px-4 py-3 font-bold border-r border-slate-200 dark:border-slate-800 w-1/5">Term 2 Exam</th>
+                                <th class="px-4 py-3 font-bold w-1/5">Mock Exam</th>
+                            </tr></thead><tbody>`;
+            
+            const grades = ["S1", "S2", "S3", "S4", "S5", "S6"];
+            grades.forEach(grade => {
+                html += `<tr class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                            <td class="px-4 py-4 font-bold text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800 text-center bg-slate-50 dark:bg-slate-900">${grade}</td>`;
+                
+                ["Term 1 UT", "Term 1 Exam", "Term 2 UT", "Term 2 Exam", "Mock Exam"].forEach(exam => {
+                    html += `<td class="px-4 py-3 border-r border-slate-100 dark:border-slate-800 align-top">`;
+                    let requiredPapers = (grade === "S6" ? EXAM_RULES["S6"] : EXAM_RULES["S1-S5"])[exam] || [];
+                    
+                    if (requiredPapers.length === 0) {
+                        html += `<div class="flex items-center justify-center h-full pt-1"><span class="text-slate-300 dark:text-slate-600 text-[10px]">- 不適用 -</span></div>`;
+                    } else {
+                        html += `<div class="flex flex-wrap gap-1.5">`;
+                        requiredPapers.forEach(paper => {
+                            if (yearData.some(d => d.Grade === grade && d.ExamType === exam && d.Paper === paper)) {
+                                html += `<span class="px-2 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60 rounded text-[9px] font-bold"><i class="fa-solid fa-check mr-1"></i>${paper}</span>`;
+                            } else {
+                                // ⚡ V1.1 新增：點擊紅叉智能跳轉
+                                html += `<button onclick="jumpToIngest('${selectedYear}', '${grade}', '${exam}', '${paper}')" class="px-2 py-1 bg-red-50 dark:bg-red-950/30 text-red-400 border border-red-100 dark:border-red-900/50 rounded text-[9px] font-bold hover:bg-red-100 dark:hover:bg-red-900 transition-colors cursor-pointer" title="點擊立即跳轉錄入"><i class="fa-solid fa-xmark mr-1"></i>${paper}</button>`;
+                            }
+                        });
+                        html += `</div>`;
+                    }
+                    html += `</td>`;
+                });
+                html += `</tr>`;
             });
+            html += `</tbody></table></div></div>`;
+            container.innerHTML = html;
+        }
+
+        function jumpToIngest(year, grade, examType, paper) {
+            switchTab('ingest');
+            document.getElementById('ingest-year').value = year;
+            document.getElementById('ingest-grade').value = grade; onIngestGradeChange();
+            document.getElementById('ingest-exam-type').value = examType; onIngestExamTypeChange();
+            document.getElementById('ingest-paper').value = paper; onIngestPaperChange();
+        }
+
+        // ==========================================
+        // 表單聯動與手動新增卡片
+        // ==========================================
+        function onIngestGradeChange() {
+            const ruleGroup = document.getElementById('ingest-grade').value === "S6" ? EXAM_RULES["S6"] : EXAM_RULES["S1-S5"];
+            const select = document.getElementById('ingest-exam-type'); select.innerHTML = "";
+            Object.keys(ruleGroup).forEach(type => { const opt = document.createElement('option'); opt.value = type; opt.textContent = type; select.appendChild(opt); });
             onIngestExamTypeChange();
         }
-
         function onIngestExamTypeChange() {
-            const grade = document.getElementById('ingest-grade').value;
-            const examType = document.getElementById('ingest-exam-type').value;
-            const paperSelect = document.getElementById('ingest-paper');
-            const isS6 = grade === "S6";
-            const ruleGroup = isS6 ? EXAM_RULES["S6"] : EXAM_RULES["S1-S5"];
-            const papers = ruleGroup[examType] || [];
-            
-            paperSelect.innerHTML = "";
-            papers.forEach(paper => {
-                const opt = document.createElement('option');
-                opt.value = paper;
-                opt.textContent = paper;
-                paperSelect.appendChild(opt);
-            });
+            const ruleGroup = document.getElementById('ingest-grade').value === "S6" ? EXAM_RULES["S6"] : EXAM_RULES["S1-S5"];
+            const select = document.getElementById('ingest-paper'); select.innerHTML = "";
+            (ruleGroup[document.getElementById('ingest-exam-type').value] || []).forEach(paper => { const opt = document.createElement('option'); opt.value = paper; opt.textContent = paper; select.appendChild(opt); });
             onIngestPaperChange();
         }
-
-        let manualPassages = [];
         function onIngestPaperChange() {
-            const paper = document.getElementById('ingest-paper').value;
-            const globalMeta = document.getElementById('global-meta-section');
-            manualPassages = []; 
-
-            globalMeta.classList.add('hidden');
-            
-            if (paper === "Paper 1") {
-                manualPassages.push({ title: "Part A (Compulsory)", genre: "", tag: "", extract: "" });
-                manualPassages.push({ title: "Part B1 (Easier)", genre: "", tag: "", extract: "" });
-                manualPassages.push({ title: "Part B2 (More Difficult)", genre: "", tag: "", extract: "" });
-            } else if (paper === "Paper 2") {
-                manualPassages.push({ title: "Part A (Short Task)", genre: "", tag: "", extract: "" });
-                manualPassages.push({ title: "Part B (Long Task)", genre: "", tag: "", extract: "" });
-            } else if (paper === "Paper 3") {
-                manualPassages.push({ title: "Part A (Short Tasks)", genre: "", tag: "", extract: "" });
-                manualPassages.push({ title: "Part B (Integrated Task)", genre: "", tag: "", extract: "" });
-            } else if (paper === "Paper 4") {
-                manualPassages.push({ title: "Part A (Group Interaction)", genre: "Group Discussion", tag: "", extract: "" });
-                manualPassages.push({ title: "Part B (Individual Response)", genre: "Individual Presentation", tag: "", extract: "" });
-            } else {
-                manualPassages.push({ title: "", genre: "", tag: "", extract: "" });
-            }
+            if(currentEditId) return; // 編輯模式下不自動覆蓋卡片
+            const paper = document.getElementById('ingest-paper').value; manualPassages = []; 
+            document.getElementById('global-meta-section').classList.add('hidden');
+            if (paper === "Paper 1") manualPassages = [{title: "Part A", genre: "", tag: "", extract: ""}, {title: "Part B1", genre: "", tag: "", extract: ""}, {title: "Part B2", genre: "", tag: "", extract: ""}];
+            else if (paper === "Paper 2") manualPassages = [{title: "Part A (Short Task)", genre: "", tag: "", extract: ""}, {title: "Part B (Long Task)", genre: "", tag: "", extract: ""}];
+            else if (paper === "Paper 3") manualPassages = [{title: "Part A (Short Tasks)", genre: "", tag: "", extract: ""}, {title: "Part B (Integrated Task)", genre: "", tag: "", extract: ""}];
+            else if (paper === "Paper 4") manualPassages = [{title: "Part A (Group Interaction)", genre: "Group Discussion", tag: "", extract: ""}, {title: "Part B (Individual Response)", genre: "Individual Presentation", tag: "", extract: ""}];
+            else manualPassages = [{title: "", genre: "", tag: "", extract: ""}];
             renderManualPassages();
         }
-
-        function addPassageCard() {
-            syncPassagesDataFromDOM();
-            manualPassages.push({ title: "", genre: "", tag: "", extract: "" });
-            renderManualPassages();
-        }
-
-        function removePassageCard(index) {
-            syncPassagesDataFromDOM();
-            manualPassages.splice(index, 1);
-            renderManualPassages();
-        }
-
+        
+        function addPassageCard() { syncPassagesDataFromDOM(); manualPassages.push({ title: "", genre: "", tag: "", extract: "" }); renderManualPassages(); }
+        function removePassageCard(index) { syncPassagesDataFromDOM(); manualPassages.splice(index, 1); renderManualPassages(); }
+        
         function syncPassagesDataFromDOM() {
-            const cards = document.querySelectorAll('.manual-passage-card');
             manualPassages = [];
-            cards.forEach((card, index) => {
+            document.querySelectorAll('.manual-passage-card').forEach((card, index) => {
                 manualPassages.push({
-                    title: document.getElementById(`man-pass-title-${index}`).value,
-                    genre: document.getElementById(`man-pass-genre-${index}`).value,
-                    tag: document.getElementById(`man-pass-tag-${index}`).value,
-                    extract: document.getElementById(`man-pass-extract-${index}`).value
+                    title: document.getElementById(`man-pass-title-${index}`).value, genre: document.getElementById(`man-pass-genre-${index}`).value,
+                    tag: document.getElementById(`man-pass-tag-${index}`).value, extract: document.getElementById(`man-pass-extract-${index}`).value
                 });
             });
         }
 
         function renderManualPassages() {
-            const container = document.getElementById('manual-passages-container');
-            container.innerHTML = '';
-            const paper = document.getElementById('ingest-paper').value;
-
+            const container = document.getElementById('manual-passages-container'); container.innerHTML = '';
             manualPassages.forEach((pass, index) => {
-                const div = document.createElement('div');
-                div.className = "manual-passage-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative";
-                
-                let placeholderText = "請輸入內容摘要...";
-                if (paper === "Paper 3") placeholderText = "請在此輸入聽力/綜合任務的整體 Situation 情境、背景或任務要求描述...";
-                else if (paper === "Paper 2") placeholderText = "請輸入寫作題目的情境、對象、寫作背景及要求...";
-                else if (paper === "Paper 4") placeholderText = "請輸入說話考試的小組討論話題、情境及個人回應要求...";
-
-                div.innerHTML = `
-                    <button onclick="removePassageCard(${index})" class="absolute -top-2 -right-2 w-6 h-6 bg-red-100 hover:bg-red-500 text-red-600 hover:text-white rounded-full flex items-center justify-center text-[10px] transition-colors shadow-sm">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-
+                const div = document.createElement('div'); div.className = "manual-passage-card bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm relative";
+                div.innerHTML = `<button onclick="removePassageCard(${index})" class="absolute -top-2 -right-2 w-6 h-6 bg-red-100 hover:bg-red-500 text-red-600 hover:text-white rounded-full flex items-center justify-center text-[10px] transition-colors shadow-sm"><i class="fa-solid fa-xmark"></i></button>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 mb-1">分部/題目 (Title) *</label>
-                            <input type="text" id="man-pass-title-${index}" value="${pass.title}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-500 font-semibold" placeholder="例如: Part B">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold text-slate-500 mb-1">體裁 (Text Type)</label>
-                            <input type="text" id="man-pass-genre-${index}" value="${pass.genre}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-500 font-semibold" placeholder="例如: Article / Report">
-                        </div>
-                        
+                        <div><label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">分部/題目 (Title) *</label><input type="text" id="man-pass-title-${index}" value="${pass.title}" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs focus:outline-none focus:border-blue-500 font-semibold text-slate-800 dark:text-slate-100"></div>
+                        <div><label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">體裁 (Text Type)</label><input type="text" id="man-pass-genre-${index}" value="${pass.genre}" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs focus:outline-none focus:border-blue-500 font-semibold text-slate-800 dark:text-slate-100"></div>
                         <div class="relative autocomplete-container">
-                            <label class="block text-[10px] font-bold text-slate-500 mb-1 flex items-center gap-1">
-                                內容標籤 (Tags)
-                                <div class="relative group inline-block">
-                                    <i class="fa-solid fa-circle-info text-slate-400 hover:text-blue-500 cursor-help transition-colors text-[11px]"></i>
-                                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 p-3 bg-slate-900/95 text-white text-[10px] rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 leading-relaxed font-normal">
-                                        <div class="absolute top-full left-1/2 -translate-x-1/2 border-[5px] border-transparent border-t-slate-900"></div>
-                                        <i class="fa-solid fa-lightbulb text-amber-400 mr-0.5"></i> <strong>輸入指南：</strong><br>
-                                        1. 建議使用英文單詞。<br>
-                                        2. <strong>必須用英文半形逗號(,)分隔多個標籤。</strong><br>
-                                        3. 系統會自動格式化去重並忽略多餘空格。
-                                    </div>
-                                </div>
-                            </label>
-                            <input type="text" id="man-pass-tag-${index}" value="${pass.tag || ''}" 
-                                oninput="handleTagAutocompleteInput(this, ${index})" 
-                                onkeydown="handleTagAutocompleteKeydown(this, event, ${index})"
-                                class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-500 font-semibold" 
-                                placeholder="例如: Environment, Sports">
-                            <div id="autocomplete-list-${index}" class="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-white border border-slate-200 rounded-lg shadow-lg hidden z-50 text-xs"></div>
+                            <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1">內容標籤 (Tags)<i class="fa-solid fa-circle-info text-slate-400 cursor-help" title="輸入逗號(,)分隔標籤"></i></label>
+                            <input type="text" id="man-pass-tag-${index}" value="${pass.tag || ''}" oninput="handleTagAutocompleteInput(this, ${index})" onkeydown="handleTagAutocompleteKeydown(this, event, ${index})" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs focus:outline-none focus:border-blue-500 font-semibold text-slate-800 dark:text-slate-100">
+                            <div id="autocomplete-list-${index}" class="absolute left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg hidden z-50 text-xs"></div>
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-[10px] font-bold text-slate-500 mb-1">Situation / 情境描述 (Summary) *</label>
-                        <textarea id="man-pass-extract-${index}" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-500 leading-relaxed" placeholder="${placeholderText}">${pass.extract}</textarea>
-                    </div>
-                `;
+                    <div><label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">Situation / 情境描述 (Summary) *</label><textarea id="man-pass-extract-${index}" rows="2" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs focus:outline-none focus:border-blue-500 leading-relaxed text-slate-800 dark:text-slate-100">${pass.extract}</textarea></div>`;
                 container.appendChild(div);
             });
         }
 
-        function closeAllAutocompleteLists(exceptId = null) {
-            const lists = document.querySelectorAll('[id^="autocomplete-list-"]');
-            lists.forEach(list => {
-                if (exceptId === null || list.id !== `autocomplete-list-${exceptId}`) {
-                    list.classList.add('hidden');
-                    list.innerHTML = '';
-                }
+        // =========================================================================
+        // ⚡ V1.1: 標籤 Autocomplete
+        // =========================================================================
+        function extractAllExistingTags() {
+            existingDatabaseTags.clear();
+            ["Environment", "Technology", "Health", "Social Media", "Education", "Sports"].forEach(t => existingDatabaseTags.add(t));
+            localDatabase.forEach(item => {
+                if (item.ApprovedTags) item.ApprovedTags.split(',').forEach(tag => { if(tag.trim()) existingDatabaseTags.add(tag.trim()); });
+                try {
+                    const passages = typeof item.PassageDetails === 'string' ? JSON.parse(item.PassageDetails) : item.PassageDetails;
+                    if (Array.isArray(passages)) passages.forEach(p => { if (p.tag) p.tag.split(',').forEach(tag => { if(tag.trim()) existingDatabaseTags.add(tag.trim()); }); });
+                } catch (e) {}
             });
         }
-
+        function closeAllAutocompleteLists(exceptId = null) {
+            document.querySelectorAll('[id^="autocomplete-list-"]').forEach(list => { if (exceptId === null || list.id !== `autocomplete-list-${exceptId}`) { list.classList.add('hidden'); list.innerHTML = ''; } });
+        }
         function handleTagAutocompleteInput(inputElement, index) {
-            const fullVal = inputElement.value;
-            const listContainer = document.getElementById(`autocomplete-list-${index}`);
-            const parts = fullVal.split(',');
-            const currentTypingWord = parts[parts.length - 1].trim();
-            closeAllAutocompleteLists(index);
-
-            if (!currentTypingWord) {
-                listContainer.classList.add('hidden');
-                return;
-            }
-
-            const matchedTags = Array.from(existingDatabaseTags).filter(tag => {
-                return tag.toLowerCase().startsWith(currentTypingWord.toLowerCase()) && tag.toLowerCase() !== currentTypingWord.toLowerCase();
-            });
-
-            if (matchedTags.length === 0) {
-                listContainer.classList.add('hidden');
-                return;
-            }
-
-            listContainer.classList.remove('hidden');
+            const currentTypingWord = inputElement.value.split(',').pop().trim(); closeAllAutocompleteLists(index);
+            if (!currentTypingWord) return;
+            const matchedTags = Array.from(existingDatabaseTags).filter(tag => tag.toLowerCase().startsWith(currentTypingWord.toLowerCase()) && tag.toLowerCase() !== currentTypingWord.toLowerCase());
+            if (matchedTags.length === 0) return;
+            const listContainer = document.getElementById(`autocomplete-list-${index}`); listContainer.classList.remove('hidden');
             matchedTags.forEach((tag, idx) => {
                 const itemDiv = document.createElement('div');
-                itemDiv.className = `px-3 py-2 hover:bg-blue-50 cursor-pointer text-slate-700 hover:text-blue-700 flex justify-between items-center transition-colors border-b border-slate-50 last:border-0 ${idx === 0 ? 'bg-slate-50/50' : ''}`;
-                itemDiv.setAttribute('data-tag-val', tag);
-                const highlightIdx = currentTypingWord.length;
-                const boldPart = tag.substring(0, highlightIdx);
-                const restPart = tag.substring(highlightIdx);
-                
-                itemDiv.innerHTML = `
-                    <span><strong>${boldPart}</strong>${restPart}</span>
-                    <span class="text-[9px] text-slate-400 font-bold bg-slate-100 px-1.5 py-0.5 rounded">歷史已存在</span>
-                `;
-                itemDiv.addEventListener('click', () => { selectAutocompleteTag(inputElement, tag, index); });
+                itemDiv.className = `px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-950 cursor-pointer text-slate-700 dark:text-slate-300 border-b border-slate-50 dark:border-slate-700 last:border-0 ${idx === 0 ? 'bg-slate-50/50 dark:bg-slate-800/30' : ''}`;
+                itemDiv.innerHTML = `<span><strong>${tag.substring(0, currentTypingWord.length)}</strong>${tag.substring(currentTypingWord.length)}</span>`;
+                itemDiv.addEventListener('click', () => selectAutocompleteTag(inputElement, tag, index));
                 listContainer.appendChild(itemDiv);
             });
         }
-
         function handleTagAutocompleteKeydown(inputElement, event, index) {
             const listContainer = document.getElementById(`autocomplete-list-${index}`);
-            if (listContainer.classList.contains('hidden')) return;
-
-            if (event.key === 'Enter' || event.key === 'Tab') {
-                const firstOption = listContainer.querySelector('[data-tag-val]');
-                if (firstOption) {
-                    event.preventDefault(); 
-                    const tagVal = firstOption.getAttribute('data-tag-val');
-                    selectAutocompleteTag(inputElement, tagVal, index);
-                }
-            } else if (event.key === 'Escape') {
-                closeAllAutocompleteLists();
-            }
+            if (!listContainer.classList.contains('hidden') && (event.key === 'Enter' || event.key === 'Tab')) {
+                const firstOpt = listContainer.querySelector('div');
+                if (firstOpt) { event.preventDefault(); selectAutocompleteTag(inputElement, firstOpt.innerText, index); }
+            } else if (event.key === 'Escape') closeAllAutocompleteLists();
         }
-
         function selectAutocompleteTag(inputElement, selectedTag, index) {
-            const parts = inputElement.value.split(',');
-            parts[parts.length - 1] = " " + selectedTag;
-            inputElement.value = parts.join(',').trim() + ", "; 
-            closeAllAutocompleteLists(index);
-            inputElement.focus();
+            const parts = inputElement.value.split(','); parts[parts.length - 1] = " " + selectedTag;
+            inputElement.value = parts.join(',').trim() + ", "; closeAllAutocompleteLists(index); inputElement.focus();
         }
 
-        function triggerAdminPasswordVerify() {
-            syncPassagesDataFromDOM();
-            const year = document.getElementById('ingest-year').value.trim();
-            const yearRegex = /^[1-9]\d{3}-\d{4}$/;
-            if (!yearRegex.test(year)) {
-                alert("學年格式錯誤！請輸入正確的 20XX-20XX 格式（例如：2026-2027）。");
-                return;
-            }
-            if (manualPassages.length === 0) {
-                alert("請至少填寫一個分部內容！");
-                return;
+        // =========================================================================
+        // ⚡ V1.1: 編輯模式 & Admin 雙重認證 CRUD 邏輯
+        // =========================================================================
+        function triggerAdminAction(action, id = null) {
+            pendingAdminAction = action;
+            pendingDeleteId = id;
+
+            if (action === 'save' || action === 'update') {
+                syncPassagesDataFromDOM();
+                if (!/^[1-9]\d{3}-\d{4}$/.test(document.getElementById('ingest-year').value.trim())) return alert("學年格式錯誤 (如 2026-2027)！");
+                if (manualPassages.length === 0) return alert("請填寫分部內容！");
             }
 
             const modal = document.getElementById('admin-lock-modal');
+            const icon = document.getElementById('admin-modal-icon');
+            const title = document.getElementById('admin-modal-title');
+            
+            // 根據動作變更 Modal UI
+            if(action === 'delete') {
+                icon.className = "w-12 h-12 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mx-auto text-xl";
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                title.innerText = "危險操作：確認永久刪除";
+                document.getElementById('btn-admin-verify').className = "w-full bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl text-xs font-bold transition-all shadow-md";
+            } else {
+                icon.className = "w-12 h-12 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto text-xl";
+                icon.innerHTML = '<i class="fa-solid fa-user-shield"></i>';
+                title.innerText = action === 'update' ? "確認覆寫舊資料" : "確認寫入新資料";
+                document.getElementById('btn-admin-verify').className = "w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-bold transition-all shadow-md";
+            }
+
             document.getElementById('admin-password-input').value = ""; 
             document.getElementById('admin-password-error').classList.add('hidden'); 
             modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.classList.remove('opacity-0');
-                document.getElementById('admin-password-input').focus(); 
-            }, 50);
+            setTimeout(() => { modal.classList.remove('opacity-0'); document.getElementById('admin-password-input').focus(); }, 50);
         }
 
-        function closeAdminModal() {
-            const modal = document.getElementById('admin-lock-modal');
-            modal.classList.add('opacity-0');
-            setTimeout(() => { modal.classList.add('hidden'); }, 200);
+        // 點擊卡片上的「編輯」時，載入數據到 Tab 2
+        function openEditMode(id) {
+            const item = localDatabase.find(d => d.ID === id);
+            if(!item) return alert("找不到該筆資料");
+            
+            currentEditId = id;
+            switchTab('ingest');
+            
+            // 變更 UI 為編輯模式
+            document.getElementById('ingest-title').innerHTML = `修改試卷資料 <span class="text-blue-500">(編輯模式)</span>`;
+            document.getElementById('ingest-subtitle').innerText = "您正在修改一筆已存在的歷史紀錄，完成後請點擊下方更新按鈕。";
+            document.getElementById('ingest-icon-box').className = "w-10 h-10 bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center transition-colors";
+            document.getElementById('ingest-icon').className = "fa-solid fa-pen";
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            
+            const btnSubmit = document.getElementById('btn-submit-ingest');
+            btnSubmit.innerHTML = '<i class="fa-solid fa-floppy-disk text-lg"></i> 確認修改並覆寫！';
+            btnSubmit.className = "w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-md flex items-center justify-center gap-2";
+            btnSubmit.onclick = () => triggerAdminAction('update', id);
+            
+            // 填入資料
+            document.getElementById('ingest-year').value = item.Year;
+            document.getElementById('ingest-grade').value = item.Grade; onIngestGradeChange();
+            document.getElementById('ingest-exam-type').value = item.ExamType; onIngestExamTypeChange();
+            document.getElementById('ingest-paper').value = item.Paper;
+            
+            try { manualPassages = JSON.parse(item.PassageDetails); } catch(e) { manualPassages = []; }
+            renderManualPassages();
         }
 
+        function cancelEditMode() {
+            currentEditId = null;
+            document.getElementById('ingest-title').innerText = "試卷手動錄入站 (New Entry)";
+            document.getElementById('ingest-subtitle').innerText = "請填寫下方分部卡片，系統會自動在背後為您做標籤標準化與去重。";
+            document.getElementById('ingest-icon-box').className = "w-10 h-10 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center transition-colors";
+            document.getElementById('ingest-icon').className = "fa-solid fa-pen-to-square";
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            
+            const btnSubmit = document.getElementById('btn-submit-ingest');
+            btnSubmit.innerHTML = '<i class="fa-solid fa-floppy-disk text-lg"></i> 確認資料無誤，寫入數據庫！';
+            btnSubmit.className = "w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all shadow-md flex items-center justify-center gap-2";
+            btnSubmit.onclick = () => triggerAdminAction('save');
+            
+            resetIngestPage();
+        }
+
+        function closeAdminModal() { document.getElementById('admin-lock-modal').classList.add('opacity-0'); setTimeout(() => document.getElementById('admin-lock-modal').classList.add('hidden'), 200); }
         function verifyAdminPassword() {
-            const pwd = document.getElementById('admin-password-input').value;
-            if (pwd === "1001") {
-                closeAdminModal();
-                executeDatabaseWrite();
+            if (document.getElementById('admin-password-input').value === "1001") {
+                closeAdminModal(); executeDatabaseAction(pendingAdminAction, pendingDeleteId);
             } else {
-                const err = document.getElementById('admin-password-error');
-                err.classList.remove('hidden');
-                err.classList.add('animate-shake');
-                setTimeout(() => { err.classList.remove('animate-shake'); }, 500);
+                const err = document.getElementById('admin-password-error'); err.classList.remove('hidden'); err.classList.add('animate-shake');
+                setTimeout(() => err.classList.remove('animate-shake'), 500);
             }
         }
 
-        // ⚡ V1.01 重大安全更新：移除 Local Data 寫入，直接拋出系統錯誤要求聯絡管理員
-        async function executeDatabaseWrite() {
-            const year = document.getElementById('ingest-year').value.trim();
-            const grade = document.getElementById('ingest-grade').value;
-            const examType = document.getElementById('ingest-exam-type').value;
-            const paper = document.getElementById('ingest-paper').value;
+        function prepareAdminAction(action) { triggerAdminAction(action); }
+
+        async function executeDatabaseAction(action, id = null) {
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL === "") return alert("系統錯誤：未配置 GAS URL！");
             
-            let mainTheme = "";
-            let approvedTags = "";
-            let textTypes = "";
-
-            if (paper.startsWith("Paper")) {
-                if (paper === "Paper 1") mainTheme = "Reading Passages 綜合主題";
-                else if (paper === "Paper 2") mainTheme = "Writing Tasks 綜合主題";
-                else if (paper === "Paper 3") mainTheme = "Listening Tasks 綜合主題";
-                else if (paper === "Paper 4") mainTheme = "Speaking Tasks 綜合主題";
-
-                let tagsArr = [];
-                let genresArr = [];
+            let payload = { action: "" };
+            if (action === 'delete') {
+                payload = { action: "deleteRecord", id: id };
+            } else {
+                // Save or Update: 提取並標準化資料
+                const paper = document.getElementById('ingest-paper').value;
+                let mainTheme = paper.startsWith("Paper") ? (paper === "Paper 1" ? "Reading Passages 綜合主題" : paper + " Tasks 綜合主題") : "";
+                let tagsArr = [], genresArr = [];
                 manualPassages.forEach(p => {
-                    if (p.tag) tagsArr.push(...p.tag.split(',').map(t => t.trim()).filter(Boolean));
-                    if (p.genre) genresArr.push(...p.genre.split(',').map(t => t.trim()).filter(Boolean));
+                    if (p.tag) tagsArr.push(...normalizeTags(p.tag).split(',').map(t=>t.trim()).filter(Boolean));
+                    if (p.genre) genresArr.push(...p.genre.split(',').map(t=>t.trim()).filter(Boolean));
                 });
-                approvedTags = [...new Set(tagsArr)].join(', ');
-                textTypes = [...new Set(genresArr)].join(', ');
+                
+                payload = {
+                    action: action === 'save' ? "saveRecord" : "updateRecord",
+                    id: id,
+                    record: {
+                        Year: document.getElementById('ingest-year').value.trim(), Grade: document.getElementById('ingest-grade').value,
+                        ExamType: document.getElementById('ingest-exam-type').value, Paper: paper, MainTheme: mainTheme,
+                        ApprovedTags: [...new Set(tagsArr)].join(', '), TextTypes: [...new Set(genresArr)].join(', '),
+                        PassageDetails: JSON.stringify(manualPassages), Operator: "Authorized Admin"
+                    }
+                };
             }
 
-            const record = {
-                Year: year,
-                Grade: grade,
-                ExamType: examType,
-                Paper: paper,
-                MainTheme: mainTheme,
-                ApprovedTags: approvedTags,
-                TextTypes: textTypes,
-                PassageDetails: JSON.stringify(manualPassages),
-                Operator: "Authorized Admin" 
-            };
-
-            // ⚡ 若未設定 GAS URL (後台斷線)，直接阻擋並報錯
-            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL === "") {
-                alert("系統錯誤：未偵測到後台資料庫連線 (GAS URL 遺失)。請聯絡系統管理員。");
-                return;
-            }
-
-            const btn = document.querySelector('button[onclick="triggerAdminPasswordVerify()"]');
-            const originalText = btn.innerHTML;
-            
             try {
-                btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> 正在安全寫入中...`;
-                btn.classList.add('opacity-70', 'cursor-not-allowed');
-
-                const response = await fetch(GAS_WEB_APP_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: "saveRecord", record: record })
-                });
+                // UI 鎖定防呆
+                const btnSave = document.getElementById('btn-submit-ingest');
+                const origHtml = btnSave.innerHTML; 
+                btnSave.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> 處理中...`; btnSave.classList.add('opacity-70', 'pointer-events-none');
+                
+                const response = await fetch(GAS_WEB_APP_URL, { method: 'POST', body: JSON.stringify(payload) });
                 const res = await response.json();
                 
                 if (res.success) {
-                    alert("🎉 [安全授權成功] 資料已成功寫入 Google Sheet 數據庫！");
-                    loadDatabaseData(); 
-                    switchTab('dashboard');
-                    resetIngestPage();
+                    alert(`🎉 操作成功！`);
+                    loadDatabaseData(); // 重新讀取確保前後端同步
+                    if(action !== 'delete') {
+                        cancelEditMode(); switchTab('dashboard');
+                    }
                 } else {
-                    // ⚡ 後端回應寫入失敗
-                    alert("寫入失敗，請聯絡系統管理員。錯誤詳情: " + res.error);
+                    alert("操作失敗: " + res.error);
                 }
-            } catch (e) {
-                // ⚡ 網絡連線異常、CORS 阻擋等無法連線之錯誤
-                alert("連接後端 API 時發生錯誤，未能提交資料。請聯絡系統管理員。錯誤詳情: " + e.message);
-            } finally {
-                btn.innerHTML = originalText;
-                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+            } catch (e) { alert("連線錯誤: " + e.message); } 
+            finally {
+                const btnSave = document.getElementById('btn-submit-ingest');
+                btnSave.innerHTML = currentEditId ? '<i class="fa-solid fa-floppy-disk text-lg"></i> 確認修改並覆寫！' : '<i class="fa-solid fa-floppy-disk text-lg"></i> 確認資料無誤，寫入數據庫！';
+                btnSave.classList.remove('opacity-70', 'pointer-events-none');
             }
         }
 
-        function resetIngestPage() {
-            initAcademicYearsAndUI();
-            onIngestPaperChange(); 
-        }
+        function resetIngestPage() { initAcademicYearsAndUI(); onIngestPaperChange(); }
     </script>
 </body>
 </html>
