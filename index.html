@@ -50,15 +50,14 @@
     <!-- 🌐 主系統介面 -->
     <div id="main-system" class="hidden flex-grow flex flex-col opacity-0 transition-opacity duration-500">
         
-        <!-- ⚡ 頂部導航欄 (Sticky 凍結) -->
+        <!-- 頂部導航欄 (Sticky 凍結) -->
         <header class="bg-[#0f172a] text-white shadow-md sticky top-0 z-40">
             <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
                 <div class="flex items-center gap-3">
                     <span class="p-2 bg-blue-600 rounded-lg text-white"><i class="fa-solid fa-graduation-cap text-lg"></i></span>
                     <div>
-                        <!-- ⚡ 站名大一統更名 -->
                         <h1 class="font-bold text-lg tracking-wide">Ho Yu College English Papers Database</h1>
-                        <p class="text-xs text-slate-400">試卷主題數據庫與防撞系統 v1.1</p>
+                        <p class="text-xs text-slate-400">試卷主題數據庫與防撞系統 v1.1.1</p>
                     </div>
                 </div>
                 
@@ -88,6 +87,7 @@
 
         <!-- 🎛️ Tab 1: 試卷資料庫 (Dashboard) -->
         <main id="tab-dashboard" class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
+            <!-- 🚨 出卷防撞設定區 -->
             <div class="bg-slate-900 text-white p-5 rounded-2xl shadow-md border border-slate-800 space-y-4">
                 <div class="flex items-center gap-2 text-amber-400">
                     <i class="fa-solid fa-triangle-exclamation"></i>
@@ -137,7 +137,7 @@
                     </div>
                 </div>
                 
-                <!-- ⚡ V1.1 新增：匯出 CSV 按鈕 -->
+                <!-- 匯出 CSV 按鈕 -->
                 <button onclick="exportToCSV()" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm font-bold shadow-md transition-all whitespace-nowrap flex items-center gap-2">
                     <i class="fa-solid fa-file-csv text-emerald-400"></i> 匯出 CSV
                 </button>
@@ -167,7 +167,7 @@
         <main id="tab-ingest" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-8">
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden relative">
                 
-                <!-- ⚡ 編輯模式下的取消按鈕 -->
+                <!-- 編輯模式下的取消按鈕 -->
                 <button id="btn-cancel-edit" onclick="cancelEditMode()" class="hidden absolute top-5 right-6 px-4 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
                     <i class="fa-solid fa-arrow-left"></i> 取消編輯
                 </button>
@@ -234,7 +234,7 @@
                         <div id="manual-passages-container" class="space-y-4"></div>
                     </div>
 
-                    <!-- ⚡ 提交通用按鈕 (新增/修改 共用) -->
+                    <!-- 提交通用按鈕 -->
                     <button id="btn-submit-ingest" onclick="prepareAdminAction('save')" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-floppy-disk text-lg"></i> 確認資料無誤，寫入數據庫！
                     </button>
@@ -253,7 +253,7 @@
                     </div>
                 </div>
                 
-                <!-- ⚡ V1.1 新增：動態學年選單 -->
+                <!-- 動態學年選單 -->
                 <div class="flex items-center gap-2">
                     <label class="text-xs font-bold text-slate-500 dark:text-slate-400">選擇檢查學年：</label>
                     <select id="report-year-select" onchange="renderReport()" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-purple-500 transition-colors cursor-pointer shadow-sm">
@@ -269,11 +269,11 @@
 
         <!-- 頁尾 -->
         <footer class="bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-center py-4 text-xs text-slate-400 mt-auto z-10 relative">
-            Version 1.1 (Golden Standard) | &copy; Ho Yu College English Department
+            Version 1.1.1 (Golden Standard) | &copy; Ho Yu College English Department
         </footer>
     </div>
 
-    <!-- 🛡️ V1.1 管理員安全驗證彈窗 (多功能) -->
+    <!-- 🛡️ V1.1.1 管理員安全驗證彈窗 (⚡ 安全提示語升級) -->
     <div id="admin-lock-modal" class="fixed inset-0 bg-[#0f172a]/70 backdrop-blur-sm z-50 flex justify-center items-center hidden opacity-0 transition-opacity duration-200">
         <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 w-full max-w-sm text-center m-4 space-y-4 relative">
             <button onclick="closeAdminModal()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
@@ -282,7 +282,8 @@
             </div>
             <div>
                 <h3 id="admin-modal-title" class="font-bold text-slate-800 dark:text-slate-200 text-base">需要管理員安全授權</h3>
-                <p id="admin-modal-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">此操作會直接修改 Google Sheet 數據庫，請輸入 1001 以確認：</p>
+                <!-- ⚡ V1.1.1 更新：移除顯性數字 1001，提升安全遮蔽性 -->
+                <p id="admin-modal-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">此操作會直接修改 Google Sheet 數據庫，請輸入管理員密碼以確認：</p>
             </div>
             <div class="space-y-3">
                 <input type="password" id="admin-password-input" placeholder="請輸入管理員 4 位密碼" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-center text-sm tracking-widest font-bold focus:outline-none focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100">
@@ -307,7 +308,6 @@
         const CARDS_PER_PAGE = 9; 
         let existingDatabaseTags = new Set();
         
-        // ⚡ V1.1: 狀態追蹤變數
         let currentEditId = null; 
         let pendingAdminAction = null; // 'save' | 'update' | 'delete'
         let pendingDeleteId = null;
@@ -367,7 +367,7 @@
         }
 
         function switchTab(tabName) {
-            if (tabName !== 'ingest' && currentEditId) cancelEditMode(); // 切換分頁自動取消編輯狀態
+            if (tabName !== 'ingest' && currentEditId) cancelEditMode(); 
 
             ['dashboard', 'ingest', 'report'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
@@ -396,10 +396,9 @@
             populateYearFilter(); extractAllExistingTags(); filterData(); populateReportDropdown();
         }
 
-        // ⚡ V1.1: 標籤標準化 (Title Case & Trim & Replace comma)
         function normalizeTags(tagString) {
             if (!tagString) return "";
-            tagString = tagString.replace(/，/g, ','); // 全形轉半形
+            tagString = tagString.replace(/，/g, ','); 
             return [...new Set(tagString.split(',').map(t => {
                 let trimT = t.trim();
                 if (!trimT) return "";
@@ -407,11 +406,10 @@
             }).filter(Boolean))].join(', ');
         }
 
-        // ⚡ V1.1: CSV 匯出功能
         function exportToCSV() {
             if (filteredDatabase.length === 0) return alert("當前沒有符合條件的試卷資料可匯出！");
             
-            let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; // 支援中文 Excel
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; 
             csvContent += "Year,Grade,Exam Type,Paper,Main Theme,Tags,Text Types\n";
             
             filteredDatabase.forEach(row => {
@@ -510,13 +508,11 @@
                 if(item.Paper.startsWith("Paper")) { displayTheme = item.Paper + " Tasks 綜合主題"; if(item.Paper==="Paper 1") displayTheme = "Reading Passages 綜合主題"; }
 
                 const card = document.createElement('div');
-                // ⚡ V1.1 寫入 data-paper-id 以備編輯刪除
                 card.className = `${cardClass} rounded-2xl border transition-all duration-300 overflow-hidden flex flex-col relative group`;
                 card.setAttribute('data-paper-id', item.ID || "");
 
                 card.innerHTML = `
                     <div class="p-5 flex-grow space-y-4">
-                        <!-- ⚡ 隱藏的編輯/刪除浮動按鈕 -->
                         <div class="absolute top-4 right-4 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                             <button onclick="triggerAdminAction('update', '${item.ID}')" class="w-7 h-7 flex items-center justify-center bg-blue-100 hover:bg-blue-600 text-blue-600 hover:text-white rounded-md transition-colors shadow-sm" title="編輯這筆資料"><i class="fa-solid fa-pen text-xs"></i></button>
                             <button onclick="triggerAdminAction('delete', '${item.ID}')" class="w-7 h-7 flex items-center justify-center bg-red-100 hover:bg-red-600 text-red-600 hover:text-white rounded-md transition-colors shadow-sm" title="刪除這筆資料"><i class="fa-solid fa-trash text-xs"></i></button>
@@ -548,7 +544,7 @@
                                 <div class="flex justify-between items-start gap-2">
                                     <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>${pass.title}</h4>
                                     <div class="flex gap-1">
-                                        ${pass.tag ? `<span class="text-[9px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 px-1.5 py-0.5 rounded">${pass.tag}</span>` : ''}
+                                        ${pass.tag ? `<span class="text-[9px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 px-1.5 py-0.5 rounded"><i class="fa-solid fa-hashtag mr-0.5"></i>${pass.tag}</span>` : ''}
                                         ${pass.genre && pass.genre !== 'N/A' ? `<span class="text-[9px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 px-1.5 py-0.5 rounded">${pass.genre}</span>` : ''}
                                     </div>
                                 </div>
@@ -570,9 +566,6 @@
             acc.classList.toggle('hidden'); arrow.classList.toggle('rotate-180');
         }
 
-        // =========================================================
-        // ⚡ V1.1: 完整度報告 & 智能跳轉 (Tab 3 動態下拉清單)
-        // =========================================================
         function populateReportDropdown() {
             const select = document.getElementById('report-year-select');
             const currentVal = select.value;
@@ -627,7 +620,6 @@
                             if (yearData.some(d => d.Grade === grade && d.ExamType === exam && d.Paper === paper)) {
                                 html += `<span class="px-2 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/60 rounded text-[9px] font-bold"><i class="fa-solid fa-check mr-1"></i>${paper}</span>`;
                             } else {
-                                // ⚡ V1.1 新增：點擊紅叉智能跳轉
                                 html += `<button onclick="jumpToIngest('${selectedYear}', '${grade}', '${exam}', '${paper}')" class="px-2 py-1 bg-red-50 dark:bg-red-950/30 text-red-400 border border-red-100 dark:border-red-900/50 rounded text-[9px] font-bold hover:bg-red-100 dark:hover:bg-red-900 transition-colors cursor-pointer" title="點擊立即跳轉錄入"><i class="fa-solid fa-xmark mr-1"></i>${paper}</button>`;
                             }
                         });
@@ -649,9 +641,6 @@
             document.getElementById('ingest-paper').value = paper; onIngestPaperChange();
         }
 
-        // ==========================================
-        // 表單聯動與手動新增卡片
-        // ==========================================
         function onIngestGradeChange() {
             const ruleGroup = document.getElementById('ingest-grade').value === "S6" ? EXAM_RULES["S6"] : EXAM_RULES["S1-S5"];
             const select = document.getElementById('ingest-exam-type'); select.innerHTML = "";
@@ -665,7 +654,7 @@
             onIngestPaperChange();
         }
         function onIngestPaperChange() {
-            if(currentEditId) return; // 編輯模式下不自動覆蓋卡片
+            if(currentEditId) return; 
             const paper = document.getElementById('ingest-paper').value; manualPassages = []; 
             document.getElementById('global-meta-section').classList.add('hidden');
             if (paper === "Paper 1") manualPassages = [{title: "Part A", genre: "", tag: "", extract: ""}, {title: "Part B1", genre: "", tag: "", extract: ""}, {title: "Part B2", genre: "", tag: "", extract: ""}];
@@ -708,9 +697,6 @@
             });
         }
 
-        // =========================================================================
-        // ⚡ V1.1: 標籤 Autocomplete
-        // =========================================================================
         function extractAllExistingTags() {
             existingDatabaseTags.clear();
             ["Environment", "Technology", "Health", "Social Media", "Education", "Sports"].forEach(t => existingDatabaseTags.add(t));
@@ -733,7 +719,7 @@
             const listContainer = document.getElementById(`autocomplete-list-${index}`); listContainer.classList.remove('hidden');
             matchedTags.forEach((tag, idx) => {
                 const itemDiv = document.createElement('div');
-                itemDiv.className = `px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-950 cursor-pointer text-slate-700 dark:text-slate-300 border-b border-slate-50 dark:border-slate-700 last:border-0 ${idx === 0 ? 'bg-slate-50/50 dark:bg-slate-800/30' : ''}`;
+                itemDiv.className = `px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-950 cursor-pointer text-slate-700 dark:text-slate-300 border-b border-slate-50 dark:border-slate-700 last:border-0 ${idx === 0 ? 'bg-slate-50/50' : ''}`;
                 itemDiv.innerHTML = `<span><strong>${tag.substring(0, currentTypingWord.length)}</strong>${tag.substring(currentTypingWord.length)}</span>`;
                 itemDiv.addEventListener('click', () => selectAutocompleteTag(inputElement, tag, index));
                 listContainer.appendChild(itemDiv);
@@ -751,9 +737,6 @@
             inputElement.value = parts.join(',').trim() + ", "; closeAllAutocompleteLists(index); inputElement.focus();
         }
 
-        // =========================================================================
-        // ⚡ V1.1: 編輯模式 & Admin 雙重認證 CRUD 邏輯
-        // =========================================================================
         function triggerAdminAction(action, id = null) {
             pendingAdminAction = action;
             pendingDeleteId = id;
@@ -764,11 +747,17 @@
                 if (manualPassages.length === 0) return alert("請填寫分部內容！");
             }
 
+            // ⚡ 如果是 update (即點擊編輯卡片)，我們直接進入編輯頁面載入數據，不彈出管理密碼窗
+            // ⚡ 密碼是在最後「確認修改並覆寫」提交時才需要輸入，這樣體驗更順暢
+            if(action === 'update') {
+                openEditMode(id);
+                return;
+            }
+
             const modal = document.getElementById('admin-lock-modal');
             const icon = document.getElementById('admin-modal-icon');
             const title = document.getElementById('admin-modal-title');
             
-            // 根據動作變更 Modal UI
             if(action === 'delete') {
                 icon.className = "w-12 h-12 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mx-auto text-xl";
                 icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
@@ -777,7 +766,7 @@
             } else {
                 icon.className = "w-12 h-12 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto text-xl";
                 icon.innerHTML = '<i class="fa-solid fa-user-shield"></i>';
-                title.innerText = action === 'update' ? "確認覆寫舊資料" : "確認寫入新資料";
+                title.innerText = "確認寫入數據庫";
                 document.getElementById('btn-admin-verify').className = "w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-bold transition-all shadow-md";
             }
 
@@ -787,7 +776,6 @@
             setTimeout(() => { modal.classList.remove('opacity-0'); document.getElementById('admin-password-input').focus(); }, 50);
         }
 
-        // 點擊卡片上的「編輯」時，載入數據到 Tab 2
         function openEditMode(id) {
             const item = localDatabase.find(d => d.ID === id);
             if(!item) return alert("找不到該筆資料");
@@ -795,7 +783,6 @@
             currentEditId = id;
             switchTab('ingest');
             
-            // 變更 UI 為編輯模式
             document.getElementById('ingest-title').innerHTML = `修改試卷資料 <span class="text-blue-500">(編輯模式)</span>`;
             document.getElementById('ingest-subtitle').innerText = "您正在修改一筆已存在的歷史紀錄，完成後請點擊下方更新按鈕。";
             document.getElementById('ingest-icon-box').className = "w-10 h-10 bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center transition-colors";
@@ -805,9 +792,8 @@
             const btnSubmit = document.getElementById('btn-submit-ingest');
             btnSubmit.innerHTML = '<i class="fa-solid fa-floppy-disk text-lg"></i> 確認修改並覆寫！';
             btnSubmit.className = "w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-md flex items-center justify-center gap-2";
-            btnSubmit.onclick = () => triggerAdminAction('update', id);
+            btnSubmit.onclick = () => triggerAdminAction('update-submit', id);
             
-            // 填入資料
             document.getElementById('ingest-year').value = item.Year;
             document.getElementById('ingest-grade').value = item.Grade; onIngestGradeChange();
             document.getElementById('ingest-exam-type').value = item.ExamType; onIngestExamTypeChange();
@@ -834,9 +820,11 @@
         }
 
         function closeAdminModal() { document.getElementById('admin-lock-modal').classList.add('opacity-0'); setTimeout(() => document.getElementById('admin-lock-modal').classList.add('hidden'), 200); }
+        
         function verifyAdminPassword() {
             if (document.getElementById('admin-password-input').value === "1001") {
-                closeAdminModal(); executeDatabaseAction(pendingAdminAction, pendingDeleteId);
+                closeAdminModal(); 
+                executeDatabaseAction(pendingAdminAction, pendingDeleteId);
             } else {
                 const err = document.getElementById('admin-password-error'); err.classList.remove('hidden'); err.classList.add('animate-shake');
                 setTimeout(() => err.classList.remove('animate-shake'), 500);
@@ -852,7 +840,6 @@
             if (action === 'delete') {
                 payload = { action: "deleteRecord", id: id };
             } else {
-                // Save or Update: 提取並標準化資料
                 const paper = document.getElementById('ingest-paper').value;
                 let mainTheme = paper.startsWith("Paper") ? (paper === "Paper 1" ? "Reading Passages 綜合主題" : paper + " Tasks 綜合主題") : "";
                 let tagsArr = [], genresArr = [];
@@ -863,7 +850,7 @@
                 
                 payload = {
                     action: action === 'save' ? "saveRecord" : "updateRecord",
-                    id: id,
+                    id: currentEditId, // 使用當前正在編輯的 ID
                     record: {
                         Year: document.getElementById('ingest-year').value.trim(), Grade: document.getElementById('ingest-grade').value,
                         ExamType: document.getElementById('ingest-exam-type').value, Paper: paper, MainTheme: mainTheme,
@@ -874,7 +861,6 @@
             }
 
             try {
-                // UI 鎖定防呆
                 const btnSave = document.getElementById('btn-submit-ingest');
                 const origHtml = btnSave.innerHTML; 
                 btnSave.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> 處理中...`; btnSave.classList.add('opacity-70', 'pointer-events-none');
@@ -884,7 +870,7 @@
                 
                 if (res.success) {
                     alert(`🎉 操作成功！`);
-                    loadDatabaseData(); // 重新讀取確保前後端同步
+                    loadDatabaseData(); 
                     if(action !== 'delete') {
                         cancelEditMode(); switchTab('dashboard');
                     }
